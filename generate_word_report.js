@@ -720,7 +720,7 @@ function generateWordReport() {
       file: path.join(rootDir, 'docs', 'stage-0.md')
     },
     {
-      title: 'PHẦN 2: MỐC M1 – ARCHITECTURAL DRIVERS, NGHỊ ĐỊNH 13/2023 & UTILITY TREE',
+      title: 'PHẦN 2: MỐC M1 – ARCHITECTURAL DRIVERS, LUẬT BVDLCN 91/2025/QH15 & UTILITY TREE',
       file: path.join(rootDir, 'docs', 'm1-architectural-drivers.md')
     },
     {

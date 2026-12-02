@@ -13,7 +13,7 @@
 
 ## MỤC LỤC HỒ SƠ KIẾN TRÚC (SAD)
 1. [Giới thiệu Bài toán & Tầm nhìn Kiến trúc](#1-giới-thiệu-bài-toán--tầm-nhìn-kiến-trúc)
-2. [Architectural Drivers: Business Goals, Stakeholders, Use Cases & Nghị định 13/2023/NĐ-CP](#2-architectural-drivers-business-goals-stakeholders-use-cases--nghị-định-132023nđ-cp)
+2. [Architectural Drivers: Business Goals, Stakeholders, Use Cases & Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15](#2-architectural-drivers-business-goals-stakeholders-use-cases--nghị-định-132023nđ-cp)
 3. [Quality Attribute Scenarios, Nguồn gốc Số liệu & Utility Tree (ASR)](#3-quality-attribute-scenarios-nguồn-gốc-số-liệu--utility-tree-asr)
 4. [Thiết kế Kiến trúc: Tactics, Styles & Lựa chọn Đồng bộ / Bất đồng bộ](#4-thiết-kế-kiến-trúc-tactics-styles--lựa-chọn-đồng-bộ--bất-đồng-bộ)
 5. [Hệ thống Khung nhìn Kiến trúc (C4 L1–L3, Deployment & Sequence Views)](#5-hệ-thống-khung-nhìn-kiến-trúc-c4-l1l3-deployment--sequence-views)
@@ -27,10 +27,10 @@
 
 ## 1. Giới thiệu Bài toán & Tầm nhìn Kiến trúc
 
-Chuỗi **12 phòng khám tư nhân** tại Đà Nẵng (5 cơ sở), Huế (4 cơ sở) và Quảng Nam (3 cơ sở) đang vận hành rời rạc: lịch hẹn quản lý qua điện thoại/Excel dễ nhầm lẫn, trong khi mỗi cụm cơ sở lại chạy một phần mềm quản lý phòng khám (**HIS**) khác nhau (`REST/JSON`, `SOAP 1.1/XML`, `Custom RPC`) với cách đánh mã bệnh nhân hoàn toàn khác nhau.
+Chuỗi **12 phòng khám tư nhân** tại TP. Đà Nẵng (8 cơ sở: 5 khu vực trung tâm + 3 khu vực Quảng Nam cũ) và TP. Huế (4 cơ sở) đang vận hành rời rạc: lịch hẹn quản lý qua điện thoại/Excel dễ nhầm lẫn, trong khi mỗi cụm cơ sở lại chạy một phần mềm quản lý phòng khám (**HIS**) khác nhau (`REST/JSON`, `SOAP 1.1/XML`, `Custom RPC`) với cách đánh mã bệnh nhân hoàn toàn khác nhau.
 
 **MediLink** được thiết kế làm nền tảng trung tâm thống nhất đặt lịch khám trực tuyến, quản lý Hồ sơ Sức khỏe Điện tử (**EHR**), thanh toán đặt cọc, nhắc lịch đa kênh và báo cáo điều hành, giải quyết **4 bài toán cốt lõi**:
-1. **Bảo mật & Tuân thủ Pháp lý Y tế:** Tuân thủ nghiêm ngặt **Nghị định 13/2023/NĐ-CP** cho dữ liệu sức khỏe nhạy cảm (Consent tường minh, phân quyền theo cơ sở, mã hóa cấp trường `AES-256-GCM`, tệp xét nghiệm lưu trên Object Storage kèm Pre-signed URL, nhật ký kiểm toán bất biến).
+1. **Bảo mật & Tuân thủ Pháp lý Y tế:** Tuân thủ nghiêm ngặt **Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15** cho dữ liệu sức khỏe nhạy cảm (Consent tường minh, phân quyền theo cơ sở, mã hóa cấp trường `AES-256-GCM`, tệp xét nghiệm lưu trên Object Storage kèm Pre-signed URL, nhật ký kiểm toán bất biến).
 2. **Chống Đặt trùng lịch (*Zero Double-Booking*):** Xử lý chính xác 50 bệnh nhân tranh chấp cùng 1 khung giờ khám mà không nghẽn CSDL và chống gửi lặp khi mạng 4G chập chờn.
 3. **Liên thông Dị thể Dễ Mở rộng:** Tích hợp 3 dòng HIS hiện hữu và sẵn sàng nối thêm HIS thứ 4 trong `≤ 2 tuần công` với `0 dòng` sửa đổi miền nghiệp vụ lõi thông qua lớp **Anti-Corruption Layer (ACL)** chuẩn **HL7 FHIR R4**.
 4. **Cô lập Sự cố Chi nhánh:** Khi máy chủ HIS tại Huế sập suốt 2 giờ, 11 cơ sở còn lại vẫn vận hành `100%` bình thường, còn lịch hẹn tại Huế được bảo toàn và tự động đồng bộ bù êm ái khi có mạng lại.
@@ -39,7 +39,7 @@ Chuỗi **12 phòng khám tư nhân** tại Đà Nẵng (5 cơ sở), Huế (4 c
 
 ---
 
-## 2. Architectural Drivers: Business Goals, Stakeholders, Use Cases & Nghị định 13/2023/NĐ-CP
+## 2. Architectural Drivers: Business Goals, Stakeholders, Use Cases & Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15
 
 *(Toàn văn phân tích chi tiết xem tại [`docs/m1-architectural-drivers.md`](m1-architectural-drivers.md)).*
 
@@ -52,10 +52,10 @@ Chuỗi **12 phòng khám tư nhân** tại Đà Nẵng (5 cơ sở), Huế (4 c
 
 ### 2.2. Bảy Stakeholders & Cặp Xung đột Chính
 7 nhóm bên liên quan gồm: *Bệnh nhân, Bác sĩ, Lễ tân, Quản lý cơ sở, Ban Giám đốc, Bộ phận IT, Cơ quan quản lý y tế*. Hai xung đột kiến trúc nổi bật được hóa giải là:
-- **Tiện lợi truy cập nhanh của Bác sĩ/Bệnh nhân** vs **Kiểm soát nghiêm ngặt theo Nghị định 13/2023** → Hóa giải bằng kiểm tra ABAC + Consent đánh chỉ mục sẵn kết hợp giải mã phần cứng `AES-256-GCM` trong `< 3 ms`.
+- **Tiện lợi truy cập nhanh của Bác sĩ/Bệnh nhân** vs **Kiểm soát nghiêm ngặt theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15** → Hóa giải bằng kiểm tra ABAC + Consent đánh chỉ mục sẵn kết hợp giải mã phần cứng `AES-256-GCM` trong `< 3 ms`.
 - **Không bỏ lỡ khách đặt khám khi HIS chi nhánh đứt mạng** vs **Tránh lệch dữ liệu với phòng khám** → Hóa giải bằng tách quỹ slot Online kết hợp Circuit Breaker + Transactional Outbox.
 
-### 2.3. Phân loại Dữ liệu & 5 Ràng buộc Kỹ thuật từ Nghị định 13/2023/NĐ-CP
+### 2.3. Phân loại Dữ liệu & 5 Ràng buộc Kỹ thuật từ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15
 Dữ liệu được chia 3 mức (*Mức 1 – Công khai*, *Mức 2 – Cá nhân cơ bản*, *Mức 3 – Cá nhân nhạy cảm sức khỏe*), dẫn xuất thành **5 ràng buộc kỹ thuật bắt buộc**:
 - **`C-01` (Consent – Điều 11):** Chia sẻ bệnh án liên cơ sở bắt buộc có bản ghi đồng ý đang hiệu lực trong `patient_consents`.
 - **`C-02` (Encryption – Điều 27):** Truyền tải TLS 1.3; lưu trữ cột nhạy cảm mã hóa xác thực `AES-256-GCM` với khóa tách rời DB.
@@ -138,7 +138,7 @@ Qua phiên đánh giá ATAM và phản biện chéo với nhóm bạn tại M3, 
 - **Tóm tắt số đo thực nghiệm (6/6 Kịch bản ĐẠT 100%):**
   - **`ASR-01` & `QAS-07`:** 50 requests tranh 1 slot → **1 thành công (`201`), 49 từ chối (`409`), `0.00%` trùng, `p95 = 142.16 ms`**; 5 lần gửi lặp cùng `Idempotency-Key` trả `200 OK Replay`.
   - **`ASR-02` & `ADR-007`:** Khi Mock HIS Huế lỗi `503` → mạch Huế mở `OPEN`, phản hồi Outbox trong **`7.38 ms`**, Đà Nẵng & Quảng Nam đạt **`100% SYNCED`**; khi Huế bật lại đồng bộ bù đủ **`4/4` lịch hẹn**.
-  - **`ASR-03` & NĐ 13/2023:** Lễ tân Đà Nẵng xem bệnh án Huế bị chặn **`403` trong `2.37 ms`** + ghi Audit `#13`; CSDL lưu bản mã `enc:v1:...` (`AES-256-GCM`); Pre-signed URL bị sửa chữ ký trả `403`.
+  - **`ASR-03` & Luật 91/2025/QH15:** Lễ tân Đà Nẵng xem bệnh án Huế bị chặn **`403` trong `2.37 ms`** + ghi Audit `#13`; CSDL lưu bản mã `enc:v1:...` (`AES-256-GCM`); Pre-signed URL bị sửa chữ ký trả `403`.
   - **`QAS-05`:** SQLite Trigger chặn đứng `UPDATE`/`DELETE` thường; giả lập Root DBA sửa đĩa bị `AuditVerifier` phát hiện chính xác dòng `#1` trong **`0.395 ms`**.
   - **`ASR-04`:** Cắm thêm HIS thứ 4 (Hội An – chuẩn HL7 FHIR R4 cổng `8004`) đồng bộ thành công với **`0 dòng` code sửa trong Core**.
   - **`QAS-06` & `QAS-08`:** 200 truy vấn đọc đồng thời đạt **`683 req/s`, `p95 = 258.50 ms`**; cổng SMS lỗi 2 lần đầu không ảnh hưởng đặt lịch (`6.77 ms`) và Worker tự retry thành công ở lần thứ 3 (`SENT`).
@@ -150,7 +150,7 @@ Qua phiên đánh giá ATAM và phản biện chéo với nhóm bạn tại M3, 
 ### 9.1. Ba Bài học Thiết kế Sâu sắc Nhất của Nhóm
 1. **Sơ đồ kiến trúc và mã nguồn phải là một thể thống nhất:** Một thiết kế vẽ trên giấy có đầy đủ Redis, Worker, Encryption nhưng trong code lại chỉ dùng mảng tạm trong RAM là vô giá trị khi kiểm chứng thực tế. Việc hiện thực thật cả SQLite Trigger, `AES-256-GCM`, TCP RESP Redis Client và `OutboxSyncWorker` giúp nhóm hiểu thấu đáo từng mắt xích.
 2. **Đừng bao giờ giữ khóa đồng thời xuyên qua lời gọi mạng bên ngoài:** Tách giao dịch giữ chỗ nguyên tử trong CSDL ra khỏi bước gọi HTTP sang HIS ngoài là chìa khóa giúp hệ thống vừa đạt `0%` double-booking, vừa đạt `p95 = 142.16 ms` ngay trên laptop Core i3 4GB RAM.
-3. **Bảo mật y tế thực chất nằm ở ranh giới dữ liệu, không chỉ ở màn hình đăng nhập:** Kết hợp `Contextual ABAC + Consent + Data Masking + Field Encryption + HMAC Audit Chain` mới thực sự đáp ứng tinh thần Nghị định 13/2023/NĐ-CP.
+3. **Bảo mật y tế thực chất nằm ở ranh giới dữ liệu, không chỉ ở màn hình đăng nhập:** Kết hợp `Contextual ABAC + Consent + Data Masking + Field Encryption + HMAC Audit Chain` mới thực sự đáp ứng tinh thần Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.
 
 ### 9.2. Tự kiểm tra Bước 15: Nếu làm lại từ đầu, nhóm sẽ thay đổi quyết định nào và vì sao?
 - Nếu được bắt đầu lại từ tuần 1, nhóm sẽ:
@@ -176,7 +176,7 @@ Qua phiên đánh giá ATAM và phản biện chéo với nhóm bạn tại M3, 
 | STT | Họ và Tên | Vai trò chính | Các hạng mục phụ trách & Review chéo | Tỷ lệ đóng góp | Hệ số đề xuất |
 |:---:|-----------|---------------|--------------------------------------|:--------------:|:-------------:|
 | 1 | **Trần Tiến Danh** | Prototype Lead | Hiện thực `src/core/`, `src/worker/`, `src/mock-his/`, `Dockerfile`, `docker-compose.yml`, `ADR-006`, phụ trách Live Demo. | **25%** | **1.0** |
-| 2 | **Lê Viết Nghĩa** | Requirements & Doc Owner | Phân tích M1 Drivers, Nghị định 13/2023/NĐ-CP, `ADR-004`, `ADR-005`, biên tập đồng bộ `SAD.md`, Slide, báo cáo `.docx` & `ai-log.md`. | **25%** | **1.0** |
+| 2 | **Lê Viết Nghĩa** | Requirements & Doc Owner | Phân tích M1 Drivers, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, `ADR-004`, `ADR-005`, biên tập đồng bộ `SAD.md`, Slide, báo cáo `.docx` & `ai-log.md`. | **25%** | **1.0** |
 | 3 | **Nguyễn Đức Bảo Hy** | Lead Architect | Xây dựng Utility Tree, chọn Tactics/Styles, vẽ 6 sơ đồ C4/Deployment/Sequence, chủ trì ATAM & v2, viết `ADR-001`, `002`, `003`, `007`. | **25%** | **1.0** |
 | 4 | **Nguyễn Quang Trường** | QA / Test Lead | Định lượng hóa 8 QA Scenarios, viết 6 kịch bản test tự động `src/tests/`, thực nghiệm thu số liệu thật M4 và biên soạn bộ luyện vấn đáp Q&A. | **25%** | **1.0** |
 | **Tổng** | | | **Cam kết đồng thuận 100% từ cả 4 thành viên** | **100%** | |

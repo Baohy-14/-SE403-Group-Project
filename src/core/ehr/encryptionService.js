@@ -1,6 +1,6 @@
 /**
  * Field-Level Authenticated Encryption Service (AES-256-GCM)
- * Complies with Nghị định 13/2023/NĐ-CP (Điều 2 & Điều 27) - Technical Constraint C-02.
+ * Complies with Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15) - Technical Constraint C-02.
  * Ensures sensitive health fields (diagnosis, clinical notes, prescriptions, lab results)
  * are stored as authenticated ciphertext in RDBMS, with encryption keys separated from DB.
  */

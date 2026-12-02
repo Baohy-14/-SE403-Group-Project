@@ -192,7 +192,7 @@ function createServer() {
     res.status(200).send(fileObj.buffer, fileObj.mimeType);
   });
 
-  // Explicit Patient Consent management (Nghị định 13/2023/NĐ-CP Điều 11)
+  // Explicit Patient Consent management (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 Điều 11)
   app.post('/api/ehr/consents', authenticate, requireRoles('PATIENT'), (req, res) => {
     const { facility_id, grant } = req.body;
     if (!facility_id) {

@@ -2,7 +2,7 @@
 
 - **Trạng thái (Status):** Accepted
 - **Ngày quyết định (Date):** 2026-11-08 (Mốc M2)
-- **Truy vết ASR (Traces to):** `ASR-03` (Chặn lễ tân xem chéo hồ sơ cơ sở khác → 403 & ghi Audit), `QAS-05` (Chống sửa/xóa Audit Log), Ràng buộc pháp lý `C-01..C-04` (Nghị định 13/2023/NĐ-CP)
+- **Truy vết ASR (Traces to):** `ASR-03` (Chặn lễ tân xem chéo hồ sơ cơ sở khác → 403 & ghi Audit), `QAS-05` (Chống sửa/xóa Audit Log), Ràng buộc pháp lý `C-01..C-04` (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15)
 - **Người đề xuất:** Lê Viết Nghĩa (Requirements & Doc Owner) & Nguyễn Đức Bảo Hy (Lead Architect)
 - **Người phản biện & phê duyệt:** Nguyễn Quang Trường, Trần Tiến Danh
 
@@ -10,9 +10,9 @@
 
 ## 1. Bối cảnh (Context)
 
-Hồ sơ sức khỏe điện tử (tiền sử bệnh, chẩn đoán ICD-10, đơn thuốc, kết quả xét nghiệm) thuộc nhóm **Dữ liệu cá nhân nhạy cảm** theo Khoản 4 Điều 2 **Nghị định 13/2023/NĐ-CP**. Nếu chỉ áp dụng "HTTPS và JWT" chung chung thì hệ thống sẽ mắc 4 lỗ hổng nghiêm trọng:
+Hồ sơ sức khỏe điện tử (tiền sử bệnh, chẩn đoán ICD-10, đơn thuốc, kết quả xét nghiệm) thuộc nhóm **Dữ liệu cá nhân nhạy cảm** theo Khoản 4 Điều 2 **Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15**. Nếu chỉ áp dụng "HTTPS và JWT" chung chung thì hệ thống sẽ mắc 4 lỗ hổng nghiêm trọng:
 1. **Truy cập chéo cơ sở (Broken Object Level Authorization - `ASR-03`):** Lễ tân Đà Nẵng và Lễ tân Huế cùng mang role `RECEPTIONIST`; nếu chỉ kiểm tra role, lễ tân Đà Nẵng có thể xem bệnh án của bệnh nhân tại Huế.
-2. **Lạm quyền xem dữ liệu lâm sàng:** Nhân viên lễ tân tại cùng cơ sở chỉ cần thông tin hành chính để tiếp đón, không có quyền đọc chẩn đoán bệnh nhạy cảm; bác sĩ cơ sở khác muốn xem bệnh sử liên thông phải có sự đồng ý (*Consent*) của bệnh nhân (Điều 11 Nghị định 13/2023).
+2. **Lạm quyền xem dữ liệu lâm sàng:** Nhân viên lễ tân tại cùng cơ sở chỉ cần thông tin hành chính để tiếp đón, không có quyền đọc chẩn đoán bệnh nhạy cảm; bác sĩ cơ sở khác muốn xem bệnh sử liên thông phải có sự đồng ý (*Consent*) của bệnh nhân (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15).
 3. **Rò rỉ bản sao lưu cơ sở dữ liệu:** Nếu lưu chữ rõ (*plaintext*) trong bảng `medical_records`, kẻ tấn công lấy được file DB sẽ đọc được toàn bộ bệnh án.
 4. **Sửa/xóa dấu vết kiểm toán (`QAS-05`):** Nếu bảng `audit_logs` chỉ là bảng SQL thông thường, quản trị viên DB (DBA) có thể chạy lệnh `UPDATE`/`DELETE` để xóa dấu vết xem trộm hồ sơ người nổi tiếng.
 
@@ -51,7 +51,7 @@ Nhóm quyết định áp dụng đồng bộ **Phương án A3 + Phương án B
 ## 4. Hệ quả (Consequences)
 
 ### Tích cực (Positive)
-- **Đáp ứng 100% `ASR-03` & Nghị định 13/2023/NĐ-CP:** Thực nghiệm chứng minh lễ tân Đà Nẵng cố đọc hồ sơ Huế bị chặn `HTTP 403` trong `2.37 ms`, dữ liệu rò rỉ = `0 byte`, ghi vết vi phạm tức thì.
+- **Đáp ứng 100% `ASR-03` & Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15:** Thực nghiệm chứng minh lễ tân Đà Nẵng cố đọc hồ sơ Huế bị chặn `HTTP 403` trong `2.37 ms`, dữ liệu rò rỉ = `0 byte`, ghi vết vi phạm tức thì.
 - **An toàn ngay cả khi lộ file DB hoặc DBA gian lận (`QAS-05`):** Truy vấn trực tiếp bảng `medical_records` chỉ thấy chuỗi bản mã `enc:v1:...`; nếu DBA dùng quyền root tắt tạm trigger để sửa 1 ký tự trong `audit_logs`, trình kiểm định `AuditVerifier` phát hiện chính xác dòng bị sửa trong `0.395 ms`.
 
 ### Tiêu cực & Biện pháp giảm thiểu (Negative & Mitigations)

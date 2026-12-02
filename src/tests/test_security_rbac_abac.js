@@ -1,11 +1,11 @@
 /**
  * Test 3 (ASR-03, C-01, C-02, C-03, ADR-004 & ADR-005):
- * Multi-Layer Healthcare Security & Nghị định 13/2023/NĐ-CP Compliance Suite
+ * Multi-Layer Healthcare Security & Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 Compliance Suite
  * Verifies:
  *  1. Forged JWT signature rejected (401 Unauthorized)
  *  2. Receptionist Đà Nẵng reading Huế EHR blocked with 403 Forbidden + Audit Log recorded
  *  3. Same-facility Receptionist gets masked administrative metadata (Data Minimization)
- *  4. Inter-facility Doctor blocked until Patient grants explicit Consent (Điều 11 NĐ 13/2023)
+ *  4. Inter-facility Doctor blocked until Patient grants explicit Consent (Điều 11 Luật 91/2025/QH15)
  *  5. Raw SQLite `medical_records` column confirmed encrypted with AES-256-GCM (`enc:v1:...`)
  *  6. Encrypted Lab PDF accessed via short-lived Pre-signed URL; tampered URL rejected (403)
  */
@@ -24,7 +24,7 @@ async function loginAs(baseUrl, username) {
 
 async function runSecurityTest(port = 3000) {
   const baseUrl = `http://127.0.0.1:${port}`;
-  console.log('\n[TEST 3 - ASR-03 & NĐ 13/2023] Kiểm chứng JWT, Contextual ABAC, Consent, Mã hóa AES-256-GCM & Pre-signed URL...');
+  console.log('\n[TEST 3 - ASR-03 & Luật 91/2025/QH15] Kiểm chứng JWT, Contextual ABAC, Consent, Mã hóa AES-256-GCM & Pre-signed URL...');
 
   // Reset patient2 consent for FAC_DANANG to ensure clean test state
   db.setPatientConsent('user_pat_02', 'FAC_DANANG', false, 'READ_EHR');
@@ -113,7 +113,7 @@ async function runSecurityTest(port = 3000) {
 
   console.log(`   -> Token giả mạo chữ ký: HTTP ${forgedRes.status} | Lễ tân Đà Nẵng xem bệnh án Huế: HTTP ${crossFacRes.status} (${abacCheckLatencyMs}ms)`);
   console.log(`   -> Ghi vết vi phạm Audit Log: ID #${violationAudit?.id} (HMAC=${violationAudit?.current_hash.slice(0, 16)}...)`);
-  console.log(`   -> Kiểm tra Consent liên cơ sở (NĐ 13/2023): Chưa cấp=${docNoConsentRes.status} | Đã cấp=${docWithConsentRes.status}`);
+  console.log(`   -> Kiểm tra Consent liên cơ sở (Luật 91/2025/QH15): Chưa cấp=${docNoConsentRes.status} | Đã cấp=${docWithConsentRes.status}`);
   console.log(`   -> Đối chiếu SQLite At-Rest: "${rawDbRow.diagnosis_enc.slice(0, 34)}..." (AES-256-GCM = ${encryptedAtRestVerified})`);
   console.log(`   -> Tải Lab PDF qua Pre-signed URL: Hợp lệ=${validPdfRes.status} | Sửa chữ ký=${tamperedPdfRes.status}`);
 

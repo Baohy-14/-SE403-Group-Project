@@ -2,7 +2,7 @@
 
 > **Đồ án Môn học SE 403 – Thiết kế Kiến trúc Phần mềm (*Software Architecture & Design*)**  
 > **Giảng viên hướng dẫn:** TS. Nguyễn Đức Mận (`@ManNguyen`)  
-> **Đề tài 1:** Thiết kế kiến trúc & hiện thực Prototype nền tảng đặt lịch khám chống trùng, liên thông 3 hệ thống HIS dị thể và bảo mật dữ liệu y tế theo **Nghị định 13/2023/NĐ-CP** cho chuỗi 12 phòng khám tại Đà Nẵng, Huế và Quảng Nam.
+> **Đề tài 1:** Thiết kế kiến trúc & hiện thực Prototype nền tảng đặt lịch khám chống trùng, liên thông 3 hệ thống HIS dị thể và bảo mật dữ liệu y tế theo **Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15** cho chuỗi 12 phòng khám tại TP. Đà Nẵng (sau sáp nhập Quảng Nam) và TP. Huế.
 
 ---
 
@@ -11,7 +11,7 @@
 | STT | Họ và Tên | Vai trò đảm nhiệm | Trách nhiệm chính |
 |:---:|-----------|-------------------|-------------------|
 | 1 | **Trần Tiến Danh** | *Prototype Lead* | Hiện thực khung kiến trúc `src/` (`core`, `worker`, `mock-his`), khóa phân tán Redis + Fencing Token, CSDL SQLite WAL (`UNIQUE` + Trigger), mã hóa `AES-256-GCM`, Object Storage Pre-signed URL & `docker-compose.yml`. |
-| 2 | **Lê Viết Nghĩa** | *Requirements & Documentation Owner* | Phân tích Business Goals, Stakeholders, 10 Use Cases, phân loại dữ liệu & trích xuất 5 ràng buộc kỹ thuật từ Nghị định 13/2023/NĐ-CP; quản lý `SAD.md`, Slide, báo cáo `.docx` và nhật ký `ai-log.md`. |
+| 2 | **Lê Viết Nghĩa** | *Requirements & Documentation Owner* | Phân tích Business Goals, Stakeholders, 10 Use Cases, phân loại dữ liệu & trích xuất 5 ràng buộc kỹ thuật từ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; quản lý `SAD.md`, Slide, báo cáo `.docx` và nhật ký `ai-log.md`. |
 | 3 | **Nguyễn Đức Bảo Hy** | *Lead Architect* | Xây dựng Utility Tree & chọn 4 ASR `(H, H)`, lựa chọn Tactics/Style, thiết kế đồng bộ 6 sơ đồ C4/Deployment/Sequence, chủ trì đánh giá ATAM nâng cấp lên Architecture v2 và phê duyệt 7 ADRs (`ADR-001` → `ADR-007`). |
 | 4 | **Nguyễn Quang Trường** | *QA / Test Lead* | Định lượng hóa 8 QA Scenarios chuẩn 6 phần kèm mô hình ước lượng tải, xây dựng 6 kịch bản kiểm thử tự động trong `src/tests/`, đo đạc số liệu thực tế và biên soạn cẩm nang luyện vấn đáp. |
 
@@ -26,7 +26,7 @@
 ├── docker-compose.yml                        # Khởi chạy 6 containers trên 3 mạng cách ly (app-net, data-net, his-net)
 ├── docs/
 │   ├── stage-0.md                            # Giai đoạn 0 (Bước 1–2): Phân vai M1–M5, 5 câu tóm tắt & 10 giả định A1–A10
-│   ├── m1-architectural-drivers.md           # Mốc M1 (Bước 3–6): Goals, Stakeholders, 10 UCs, NĐ 13/2023, 8 QAS, Utility Tree
+│   ├── m1-architectural-drivers.md           # Mốc M1 (Bước 3–6): Goals, Stakeholders, 10 UCs, Luật 91/2025/QH15, 8 QAS, Utility Tree
 │   ├── m2-architecture-design.md             # Mốc M2 (Bước 7–10): Tactics, Bảng so sánh Lock/ACL/Style, C4 L1–L3, Deployment, Sequences
 │   ├── m3-architecture-evaluation.md         # Mốc M3 (Bước 11–12): Đánh giá ATAM rút gọn, Peer Review & nâng cấp Architecture v2
 │   ├── m4-prototype-verification.md          # Mốc M4 (Bước 13–14): Ánh xạ 1:1 C4 -> Code & Báo cáo số đo thực nghiệm thật
@@ -94,7 +94,7 @@ node start-all.js
 ╠══════════════════╬═══════════════════════════════════════╬══════════════════════════════════════════╬════════════╣
 ║ ASR-01 / QAS-07  ║ Consistency & Idempotency (50 reqs)   ║ 1 OK, 49 Conflict, Replay OK, p95=142.16ms ║ [ PASSED ] ║
 ║ ASR-02 / ADR-007 ║ Availability & Outbox Recovery (Huế)  ║ CB=OPEN (7.38ms), Outbox=4/4             ║ [ PASSED ] ║
-║ ASR-03 / NĐ 13   ║ Security ABAC, Consent & AES-256-GCM  ║ HTTP 403 (2.37ms), AES-GCM=true          ║ [ PASSED ] ║
+║ ASR-03 / Luật 91/2025   ║ Security ABAC, Consent & AES-256-GCM  ║ HTTP 403 (2.37ms), AES-GCM=true          ║ [ PASSED ] ║
 ║ QAS-05 / C-04    ║ Audit Append-Only Trigger & HMAC      ║ Trigger=Blocked, HMAC Catch=0.395ms      ║ [ PASSED ] ║
 ║ ASR-04           ║ Interoperability HIS #4 (HL7 FHIR R4) ║ Synced (HOIAN-FHIR-1285), Core=0 dòng    ║ [ PASSED ] ║
 ║ QAS-06 / QAS-08  ║ Performance (200 Reads) & Async Queue ║ 683 req/s, p95=258.5ms, Queue=SENT       ║ [ PASSED ] ║

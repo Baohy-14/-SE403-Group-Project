@@ -109,7 +109,7 @@ flowchart TB
         Director["Ban Giám đốc (Executive)<br/>[Person]<br/>Xem Dashboard thống kê ẩn danh"]
     end
 
-    subgraph TB2["Trust Boundary 2: Trusted MediLink Platform (Tuân thủ NĐ 13/2023/NĐ-CP)"]
+    subgraph TB2["Trust Boundary 2: Trusted MediLink Platform (Tuân thủ Luật BVDLCN 91/2025/QH15)"]
         MediLink["MediLink Central Platform<br/>[Software System]<br/>Đặt lịch chống trùng, EHR mã hóa AES-256-GCM,<br/>RBAC+ABAC+Consent, Audit HMAC & ACL chuẩn FHIR R4"]
     end
 

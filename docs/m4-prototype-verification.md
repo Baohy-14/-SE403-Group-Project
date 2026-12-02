@@ -76,7 +76,7 @@ docker stop mock-his-hue
 ---
 
 ### Thí nghiệm 3 (`test_security_rbac_abac.js`) – Kiểm chứng `ASR-03`, `ADR-004` & `ADR-006`
-- **Thiết kế thí nghiệm:** Kiểm thử 6 kịch bản xâm nhập và kiểm soát quyền riêng tư theo Nghị định 13/2023/NĐ-CP.
+- **Thiết kế thí nghiệm:** Kiểm thử 6 kịch bản xâm nhập và kiểm soát quyền riêng tư theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.
 - **Số liệu đo thực tế:**
   1. Gửi JWT bị sửa chữ ký cuối: Bị chặn **`HTTP 401 Unauthorized`**.
   2. Lễ tân Đà Nẵng (`FAC_DANANG`) đọc bệnh án `REC-HUE-5544` của cơ sở Huế (`FAC_HUE`): Bị chặn **`HTTP 403 Forbidden`** trong **`2.37 ms`** *(SLA: `≤ 50 ms`)*, lượng dữ liệu bệnh lý rò rỉ = **`0 byte`**, tự động ghi dòng Audit Log `#13` (`ACCESS_DENIED_CROSS_FACILITY_EHR`).
@@ -122,7 +122,7 @@ docker stop mock-his-hue
 |:--------:|-----------------------|--------------------------------|-----------------------------------|:--------:|
 | **`ASR-01` / `QAS-07`** | Consistency & Idempotency | 1 OK, 49 lỗi 409, `0%` trùng, `p95 ≤ 500 ms` | **1 OK, 49 lỗi 409, Replay 200 OK, `p95 = 142.16 ms`** | **ĐẠT** |
 | **`ASR-02` / `ADR-007`** | Availability & Outbox Recovery | ĐN & QN `100%`, Huế CB `OPEN ≤ 50 ms`, Outbox `100%` | **ĐN & QN `100%`, Fast-fail `7.38 ms`, Outbox `4/4`** | **ĐẠT** |
-| **`ASR-03` / NĐ 13** | Security ABAC, Consent & Encryption | Chặn chéo `403 ≤ 50 ms`, `0 byte` lộ, mã hóa DB | **`HTTP 403` (`2.37 ms`), Consent OK, `AES-256-GCM` OK** | **ĐẠT** |
+| **`ASR-03` / Luật 91/2025** | Security ABAC, Consent & Encryption | Chặn chéo `403 ≤ 50 ms`, `0 byte` lộ, mã hóa DB | **`HTTP 403` (`2.37 ms`), Consent OK, `AES-256-GCM` OK** | **ĐẠT** |
 | **`QAS-05` / `C-04`** | Audit Append-Only & Tamper Proof | Chặn SQL sửa/xóa, phát hiện DBA `< 10 ms` | **Trigger chặn `100%`, HMAC phát hiện trong `0.395 ms`** | **ĐẠT** |
 | **`ASR-04`** | Interoperability & Extensibility | Thêm HIS thứ 4 sửa `0 dòng` Core | **Đồng bộ chuẩn HL7 FHIR R4, sửa Core = `0 dòng`** | **ĐẠT** |
 | **`QAS-06` / `QAS-08`** | Performance & Async Queue | 200 reads `p95 < 300 ms`, lỗi SMS không chặn booking | **`683 req/s`, `p95 = 258.50 ms`, Booking `6.77 ms`, `SENT`** | **ĐẠT** |

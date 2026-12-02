@@ -54,7 +54,7 @@ Tài liệu này giúp cả 4 thành viên (**Trần Tiến Danh, Lê Viết Ngh
 
 ### Cấp độ 2: Áp dụng (*Application – Chỉ vào Sơ đồ & Mã nguồn*)
 
-3. **Hỏi:** *Chỉ vào sơ đồ Container View và mã nguồn: Ràng buộc mã hóa dữ liệu y tế nhạy cảm và phân quyền cơ sở theo Nghị định 13/2023 được hiện thực cụ thể ở đâu?*
+3. **Hỏi:** *Chỉ vào sơ đồ Container View và mã nguồn: Ràng buộc mã hóa dữ liệu y tế nhạy cảm và phân quyền cơ sở theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 được hiện thực cụ thể ở đâu?*
    - **Đáp:**
      - Trên sơ đồ Component View (`diagrams/c4-component-acl.puml`), luồng đi qua `JWT Auth & Contextual ABAC Guard` rồi mới tới `EHR & Crypto Storage Service`.
      - Trong mã nguồn:

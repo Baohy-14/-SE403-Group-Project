@@ -21,7 +21,7 @@ module.exports = {
   LOCK_TTL_MS: parseInt(process.env.LOCK_TTL_MS || '3000', 10),
   IDEMPOTENCY_TTL_SEC: parseInt(process.env.IDEMPOTENCY_TTL_SEC || '300', 10),
 
-  // Security & Cryptography Keys (Externalized per Nghị định 13/2023/NĐ-CP - C-02 & C-04)
+  // Security & Cryptography Keys (Externalized per Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 - C-02 & C-04)
   JWT_SECRET: process.env.JWT_SECRET || 'medilink-se403-jwt-hs256-signing-secret-2026',
   // 32-byte hex/utf8 key material hashed via SHA-256 for AES-256-GCM field encryption
   DATA_ENCRYPTION_KEY: process.env.DATA_ENCRYPTION_KEY || 'medilink-aes256gcm-master-ehr-key-separated-from-db-2026',

@@ -4,7 +4,7 @@
  * 1. PATIENT ownership check: user.id === record.patient_id
  * 2. RECEPTIONIST facility scope isolation: user.facility_id === record.facility_id
  *    (AND receptionists only receive administrative summary, NEVER sensitive clinical diagnosis!)
- * 3. DOCTOR inter-facility access requires Explicit Patient Consent (Nghị định 13/2023 Điều 11)
+ * 3. DOCTOR inter-facility access requires Explicit Patient Consent (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 Điều 11)
  * 4. 100% denied violations recorded into Tamper-Evident HMAC Audit Chain (ASR-03)
  */
 
@@ -74,7 +74,7 @@ function checkMedicalRecordAccess(req, res, next) {
       });
     }
 
-    // Same-facility receptionist only sees administrative metadata (Data Minimization - Nghị định 13/2023)
+    // Same-facility receptionist only sees administrative metadata (Data Minimization - Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15)
     req.rawMedicalRecord = rawRecord;
     req.abacViewScope = 'ADMIN_SUMMARY_ONLY';
     return next();
@@ -99,7 +99,7 @@ function checkMedicalRecordAccess(req, res, next) {
           success: false,
           error: 'MISSING_PATIENT_CONSENT',
           incident_id: incident.id,
-          message: 'Bệnh nhân chưa cấp sự đồng ý (Consent) chia sẻ bệnh án liên cơ sở theo Nghị định 13/2023/NĐ-CP.'
+          message: 'Bệnh nhân chưa cấp sự đồng ý (Consent) chia sẻ bệnh án liên cơ sở theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.'
         });
       }
     }

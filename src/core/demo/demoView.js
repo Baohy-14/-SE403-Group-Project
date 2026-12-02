@@ -471,15 +471,15 @@ function renderDashboardHtml() {
     <div class="system-status-pills">
       <div class="pill">
         <span class="dot dot-green" id="dot-core"></span>
-        <span>Core API: <b id="lbl-port">Port 3000</b></span>
+        <span>Máy Chủ Chính: <b id="lbl-port">Cổng 3000</b></span>
       </div>
       <div class="pill">
         <span class="dot dot-green" id="dot-lock"></span>
-        <span id="txt-lock">Lock: <b>Redis/Atomic</b></span>
+        <span id="txt-lock">Khóa Đặt Lịch: <b>Hoạt Động</b></span>
       </div>
       <div class="pill">
         <span class="dot dot-green" id="dot-audit"></span>
-        <span id="txt-audit">Audit HMAC: <b>Toàn vẹn</b></span>
+        <span id="txt-audit">Sổ Nhật Ký: <b>An Toàn</b></span>
       </div>
       <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;" onclick="resetAllState()">
         🔄 Reset Trạng Thái
@@ -493,16 +493,16 @@ function renderDashboardHtml() {
       📊 1. Tổng Quan Vận Hành Chuỗi
     </button>
     <button class="nav-tab-btn" onclick="switchTab('tab-concurrency')">
-      ⚡ 2. Đặt Lịch Khám & Chống Double-Booking
+      ⚡ 2. Đặt Lịch & Chống Đặt Trùng
     </button>
     <button class="nav-tab-btn" onclick="switchTab('tab-security')">
-      🛡️ 3. Bảo Mật Hồ Sơ Bệnh Án & Phân Quyền ABAC
+      🛡️ 3. Bảo Mật Bệnh Án & Phân Quyền
     </button>
     <button class="nav-tab-btn" onclick="switchTab('tab-circuit')">
-      🔌 4. Tích Hợp Đa HIS & Ngắt Mạch Circuit Breaker
+      🔌 4. Kết Nối Phòng Khám & Tự Ngắt Lỗi
     </button>
     <button class="nav-tab-btn" onclick="switchTab('tab-audit')">
-      📜 5. Sổ Cái Kiểm Toán Toàn Vẹn (HMAC-SHA256)
+      📜 5. Sổ Nhật Ký Chống Sửa Trộm
     </button>
   </div>
 
@@ -520,11 +520,11 @@ function renderDashboardHtml() {
       </div>
       <div class="card metric-box">
         <div class="metric-value" style="color: #0d9488;" id="ov-double-booking">0.00%</div>
-        <div class="metric-label">Tỷ Lệ Double-Booking</div>
+        <div class="metric-label">Tỷ Lệ Trùng Lịch</div>
       </div>
       <div class="card metric-box">
         <div class="metric-value" style="color: #6366f1;" id="ov-outbox">0</div>
-        <div class="metric-label">Sự Kiện Outbox Chờ Bù</div>
+        <div class="metric-label">Đơn Chờ Gửi Bù</div>
       </div>
     </div>
 
@@ -536,13 +536,11 @@ function renderDashboardHtml() {
           <div class="card-title">
             <span>🏥 Cụm Phòng Khám Đà Nẵng</span>
           </div>
-          <span class="badge-driver" style="background: #e0f2fe; color: #0369a1;">REST / JSON</span>
         </div>
         <p class="card-desc">
-          Chuỗi gồm <b>5 phòng khám</b> tại TP. Đà Nẵng. Hệ thống HIS hỗ trợ giao tiếp chuẩn RESTful API với định dạng JSON tiêu chuẩn.
+          Chuỗi gồm <b>5 phòng khám</b> tại TP. Đà Nẵng.
         </p>
         <div style="font-size: 13px; line-height: 1.8;">
-          <div>• Cổng kết nối Mock HIS: <code>http://localhost:8001</code></div>
           <div>• Trạng thái Circuit Breaker: <b id="cb-danang-status" style="color: var(--success);">CLOSED (Bình thường)</b></div>
           <div>• Số lượt khám đã đồng bộ: <b id="cnt-danang">0</b></div>
         </div>
@@ -554,13 +552,11 @@ function renderDashboardHtml() {
           <div class="card-title">
             <span>🏥 Cụm Phòng Khám Huế</span>
           </div>
-          <span class="badge-driver" style="background: #fef3c7; color: #92400e;">SOAP / XML (Di sản)</span>
         </div>
         <p class="card-desc">
-          Chuỗi gồm <b>4 phòng khám</b> tại tỉnh Thừa Thiên Huế. Dùng hệ thống HIS di sản cũ, giao tiếp qua SOAP Envelope và XML.
+          Chuỗi gồm <b>4 phòng khám</b> tại TP. Huế.
         </p>
         <div style="font-size: 13px; line-height: 1.8;">
-          <div>• Cổng kết nối Mock HIS: <code>http://localhost:8002</code></div>
           <div>• Trạng thái Circuit Breaker: <b id="cb-hue-status" style="color: var(--success);">CLOSED (Bình thường)</b></div>
           <div>• Cơ chế bảo vệ: <b>Circuit Breaker + Outbox Fallback</b></div>
         </div>
@@ -570,15 +566,13 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>🏥 Cụm Phòng Khám Quảng Nam</span>
+            <span>🏥 Cụm Phòng Khám Quảng Nam cũ (TP. Đà Nẵng)</span>
           </div>
-          <span class="badge-driver" style="background: #f3e8ff; color: #6b21a8;">Custom REST</span>
         </div>
         <p class="card-desc">
-          Chuỗi gồm <b>3 phòng khám</b> tại tỉnh Quảng Nam. Sử dụng cấu trúc trường dữ liệu chuyên biệt (Vendor-specific REST API).
+          Chuỗi gồm <b>3 phòng khám</b> tại TP. Đà Nẵng (khu vực Quảng Nam cũ).
         </p>
         <div style="font-size: 13px; line-height: 1.8;">
-          <div>• Cổng kết nối Mock HIS: <code>http://localhost:8003</code></div>
           <div>• Trạng thái Circuit Breaker: <b id="cb-quangnam-status" style="color: var(--success);">CLOSED (Bình thường)</b></div>
           <div>• Chuẩn hóa: <b>Chuyển đổi sang HL7 FHIR R4</b></div>
         </div>
@@ -589,30 +583,30 @@ function renderDashboardHtml() {
     <div class="card">
       <div class="card-header">
         <div class="card-title">
-          <span>🌐 Trạng Thái Vận Hành Các Phân Hệ Lõi (Core Subsystems Status)</span>
+          <span>🌐 Trạng Thái Các Bộ Phận Chính</span>
         </div>
         <span class="badge-driver" style="background: #e0f2fe; color: #0284c7;">Hệ Thống Sẵn Sàng</span>
       </div>
       <div class="grid-4" style="margin-bottom: 0;">
         <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
           <div style="font-weight: 700; color: #0f172a;">⚡ Đặt Lịch & Chống Trùng</div>
-          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">Concurrency Controller</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Redis Distributed Lock kèm Fencing Token + SQLite Transaction Unique chống trùng lịch 100%.</div>
+          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">Bộ Kiểm Soát Đặt Trùng</div>
+          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Khóa tạm trên bộ nhớ kết hợp ràng buộc duy nhất ở cơ sở dữ liệu giúp chống trùng lịch 100%.</div>
         </div>
         <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
           <div style="font-weight: 700; color: #0f172a;">🛡️ Bảo Mật & Quyền Riêng Tư</div>
-          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">ABAC & Consent Guard</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Contextual ABAC, kiểm soát Consent bệnh nhân, che mờ dữ liệu (Masking) & AES-256-GCM.</div>
+          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">Kiểm Tra Quyền & Đồng Ý</div>
+          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Phân quyền theo đúng cơ sở, bắt buộc có sự đồng ý của người bệnh, che chẩn đoán với lễ tân và mã hóa dữ liệu.</div>
         </div>
         <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
           <div style="font-weight: 700; color: #0f172a;">🔌 Tích Hợp Đa Cơ Sở</div>
-          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">Multi-HIS & Circuit Breaker</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Anti-Corruption Layer chuẩn hóa FHIR R4, ngắt mạch tự động khi HIS lỗi & Outbox Eventual Consistency.</div>
+          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">Kết Nối Đa Cơ Sở & Tự Ngắt</div>
+          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Lớp phiên dịch chung chuẩn y tế, tự động ngắt kết nối khi 1 cơ sở mất mạng và lưu đơn chờ gửi bù sau.</div>
         </div>
         <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
           <div style="font-weight: 700; color: #0f172a;">📜 Sổ Cái Kiểm Toán</div>
-          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">HMAC-SHA256 Audit Vault</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Lưu vết append-only, liên kết chuỗi băm HMAC-SHA256 bất biến, tự động phát hiện xâm nhập trái phép.</div>
+          <div style="font-size: 12px; color: var(--primary); font-weight: 600; margin-top: 2px;">Sổ Nhật Ký Chống Sửa</div>
+          <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Sổ nhật ký chỉ được ghi thêm, có chữ ký kiểm tra liên hoàn giúp phát hiện ngay nếu có người sửa trộm.</div>
         </div>
       </div>
     </div>
@@ -625,13 +619,13 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>⚡ Thử Nghiệm Tranh Chấp Đặt Lịch (Race Condition)</span>
+            <span>⚡ Thử Nghiệm Nhiều Người Đặt Cùng Lúc</span>
           </div>
-          <span class="badge-driver">ASR-01 | ADR-0003</span>
+          <span class="badge-driver">Chống Đặt Trùng 2 Lớp</span>
         </div>
         <p class="card-desc">
           Mô phỏng trường hợp <b>nhiều bệnh nhân cùng bấm đặt chỗ vào đúng 1 khung giờ</b> của Bác sĩ Lê Viết Dũng lúc 08:00 sáng. Kiến trúc phòng vệ 2 lớp:
-          <b>Khóa phân tán Redis SET NX PX 3000</b> (lớp 1) và <b>Ràng buộc cơ sở dữ liệu UNIQUE(doctor_id, slot)</b> (lớp 2) loại trừ hoàn toàn nguy cơ đặt trùng (Double-booking = 0.00%).
+          <b>Khóa tạm trên bộ nhớ RAM</b> (lớp 1) và <b>Ràng buộc duy nhất trong cơ sở dữ liệu</b> (lớp 2) giúp loại bỏ hoàn toàn tình trạng đặt trùng lịch (0.00%).
         </p>
 
         <div class="form-group">
@@ -644,7 +638,7 @@ function renderDashboardHtml() {
             ⚡ 2 Bệnh Nhân Đặt Cùng Lúc (+2ms)
           </button>
           <button class="btn btn-secondary" onclick="runStressRace(20)">
-            🔥 Bão Tải 20 Requests Đồng Thời
+            🔥 Thử 20 Người Đặt Cùng Lúc
           </button>
           <button class="btn btn-secondary" onclick="resetSlotOnly()">
             🔄 Reset Khung Giờ
@@ -654,7 +648,7 @@ function renderDashboardHtml() {
         <div id="concurrency-alert"></div>
 
         <div class="arch-note">
-          <b>Điểm mấu chốt kiến trúc:</b> Khi tải cao, 49/50 requests bị khóa từ chối ngay lập tức (Fast-fail) ở tầng In-memory Redis với độ trễ chỉ ~2ms, không gây nghẽn đường truyền xuống CSDL hay HIS cơ sở.
+          <b>Điểm quan trọng:</b> Khi đông người đặt cùng lúc, các yêu cầu đến sau bị từ chối ngay trên bộ nhớ RAM chỉ trong ~2ms, không làm nghẽn cơ sở dữ liệu.
         </div>
       </div>
 
@@ -662,15 +656,15 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>📊 Kết Quả Đo Lường Thực Tế & Telemetry</span>
+            <span>📊 Kết Quả Đo Thực Tế</span>
           </div>
-          <span class="badge-driver">Real Metrics</span>
+          <span class="badge-driver">Số Liệu Thật</span>
         </div>
 
         <div class="grid-4" style="margin-bottom: 16px;">
           <div class="metric-box">
             <div class="metric-value" id="stat-race-total">0</div>
-            <div class="metric-label">Tổng Request</div>
+            <div class="metric-label">Tổng Số Lượt</div>
           </div>
           <div class="metric-box">
             <div class="metric-value" style="color: var(--success);" id="stat-race-success">0</div>
@@ -682,11 +676,11 @@ function renderDashboardHtml() {
           </div>
           <div class="metric-box">
             <div class="metric-value" style="color: var(--primary);" id="stat-race-rate">0.00%</div>
-            <div class="metric-label">Double-Booking</div>
+            <div class="metric-label">Tỷ Lệ Trùng</div>
           </div>
         </div>
 
-        <label class="form-label">Nhật ký phản hồi chi tiết từ Server (HTTP Logs)</label>
+        <label class="form-label">Chi tiết kết quả trả về từ máy chủ</label>
         <div class="code-box" id="concurrency-logs">// Nhấn nút bên trái để bắt đầu mô phỏng luồng tranh chấp...</div>
       </div>
     </div>
@@ -699,42 +693,42 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>🛡️ Kiểm Soát Truy Cập ABAC & Nghị Định 13/2023/NĐ-CP</span>
+            <span>🛡️ Kiểm Soát Quyền Xem Bệnh Án</span>
           </div>
-          <span class="badge-driver">ASR-03 | ADR-0004 & 0006</span>
+          <span class="badge-driver">Bảo Mật Dữ Liệu Y Tế</span>
         </div>
         <p class="card-desc">
-          Bệnh án điện tử (EHR) là <b>dữ liệu cá nhân nhạy cảm</b>. Nền tảng áp dụng mô hình phân quyền kép: <b>RBAC</b> (vai trò bác sĩ, lễ tân) kết hợp <b>Contextual ABAC</b> (phạm vi cơ sở <code>facility_id</code> và sự đồng ý của bệnh nhân <code>Patient Consent</code>).
+          Hồ sơ bệnh án là <b>dữ liệu cá nhân nhạy cảm</b>. Hệ thống kiểm tra 2 lớp: <b>vai trò công việc</b> (bác sĩ, lễ tân) kết hợp <b>đúng cơ sở làm việc</b> và <b>sự đồng ý của người bệnh</b>.
         </p>
 
         <div class="form-group">
           <label class="form-label">Chọn danh tính tài khoản đang thực hiện thao tác</label>
           <select class="form-control" id="sec-user-select" onchange="updateSecRoleDescription()">
-            <option value="staff_dn">Lễ tân Đà Nẵng (user_rec_dn - Thuộc cơ sở FAC_DANANG)</option>
-            <option value="doc_dn">Bác sĩ Đà Nẵng (user_doc_dn - Bác sĩ cơ sở FAC_DANANG)</option>
-            <option value="pat_02">Bệnh nhân Trần Thị Bình (user_pat_02 - Chủ sở hữu hồ sơ)</option>
+            <option value="staff_dn">Lễ tân Đà Nẵng</option>
+            <option value="doc_dn">Bác sĩ Đà Nẵng</option>
+            <option value="pat_02">Bệnh nhân Trần Thị Bình</option>
           </select>
         </div>
 
         <div class="form-group">
           <label class="form-label">Hồ sơ bệnh án mục tiêu</label>
           <input type="text" class="form-control" id="sec-record-id" value="REC-HUE-5544" readonly>
-          <small style="color: #64748b;">(Hồ sơ thuộc Bệnh nhân Trần Thị B khám tại Cơ sở Huế - FAC_HUE)</small>
+          <small style="color: #64748b;">(Hồ sơ thuộc Bệnh nhân Trần Thị Bình khám tại Cơ sở Huế)</small>
         </div>
 
         <div class="btn-group">
           <button class="btn btn-primary" onclick="fetchMedicalRecord()">
-            🔍 Gửi Request Xem Hồ Sơ Bệnh Án
+            🔍 Thử Xem Hồ Sơ Bệnh Án
           </button>
           <button class="btn btn-secondary" id="btn-toggle-consent" onclick="toggleConsent()">
-            📝 Cấp Quyền Consent Liên Cơ Sở (NĐ 13)
+            📝 Cấp Quyền Đồng Ý Chia Sẻ Hồ Sơ
           </button>
         </div>
 
         <div id="security-alert"></div>
 
         <div class="arch-note">
-          <b>Quy định pháp lý:</b> Nếu không có Consent, Bác sĩ khác cơ sở vẫn bị từ chối HTTP 403. Hồ sơ lưu trữ trên đĩa được mã hóa chuẩn <code>AES-256-GCM</code>, giải mã an toàn trong bộ nhớ RAM khi hợp lệ.
+          <b>Quy định pháp lý:</b> Nếu người bệnh chưa đồng ý, bác sĩ ở cơ sở khác vẫn bị chặn (lỗi 403). Hồ sơ lưu trên đĩa đều được mã hóa, chỉ giải mã tạm trên bộ nhớ khi hợp lệ.
         </div>
       </div>
 
@@ -742,19 +736,19 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>🔐 Kết Quả Kiểm Tra Quyền & Giải Mã An Toàn (Zero Leakage)</span>
+            <span>🔐 Kết Quả Kiểm Tra Quyền & Giải Mã Bệnh Án</span>
           </div>
-          <span class="badge-driver">AES-256-GCM & Pre-signed URL</span>
+          <span class="badge-driver">Mã Hóa & Link Tải Tạm</span>
         </div>
 
         <div class="grid-2" style="margin-bottom: 16px;">
           <div class="metric-box">
             <div class="metric-value" style="color: var(--primary);" id="sec-http-status">-</div>
-            <div class="metric-label">Mã HTTP Trả Về</div>
+            <div class="metric-label">Mã Phản Hồi</div>
           </div>
           <div class="metric-box">
             <div class="metric-value" style="color: #6366f1;" id="sec-consent-status">Chưa Cấp</div>
-            <div class="metric-label">Consent Liên Cơ Sở</div>
+            <div class="metric-label">Người Bệnh Đồng Ý</div>
           </div>
         </div>
 
@@ -762,7 +756,7 @@ function renderDashboardHtml() {
         <div class="code-box" id="sec-response-json">// Nhấn nút 'Gửi Request Xem Hồ Sơ' để kiểm chứng...</div>
 
         <div id="sec-presigned-box" style="margin-top: 16px; display: none;">
-          <label class="form-label">File Xét Nghiệm PDF (Ký số Pre-signed URL 120s)</label>
+          <label class="form-label">Tệp Kết Quả Xét Nghiệm PDF (Đường dẫn tạm hết hạn sau 120 giây)</label>
           <div class="alert alert-info" style="margin-bottom: 0;">
             <div>
               <b>Tải tệp an toàn:</b> Đường dẫn được sinh động kèm chữ ký số HMAC:
@@ -781,30 +775,30 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>🔌 Cơ Chế Ngắt Mạch Circuit Breaker & Hàng Đợi Bù Outbox</span>
+            <span>🔌 Tự Ngắt Khi Mất Mạng & Lưu Đơn Chờ Gửi Bù</span>
           </div>
-          <span class="badge-driver">ASR-02 | ADR-0002 & 0007</span>
+          <span class="badge-driver">Cô Lập Lỗi & Gửi Bù</span>
         </div>
         <p class="card-desc">
-          Khi một HIS bên ngoài (HIS Huế) bị ngắt kết nối hoặc phản hồi chậm quá 3 giây, <b>Circuit Breaker lập tức chuyển sang trạng thái [OPEN]</b>. Hệ thống không bị treo mà ghi nhận lịch hẹn vào <b>bảng Outbox</b> để tiếp tục phục vụ bệnh nhân ở Đà Nẵng và Quảng Nam bình thường.
+          Khi phần mềm phòng khám tại Huế mất kết nối, <b>hệ thống tự động ngắt mạch sang trạng thái [OPEN]</b> để không bị treo, đồng thời lưu lịch hẹn vào <b>hàng đợi chờ gửi bù</b> và vẫn phục vụ TP. Đà Nẵng bình thường.
         </p>
 
         <div class="btn-group">
           <button class="btn btn-danger" id="btn-toggle-chaos" onclick="toggleHueChaos()">
-            💥 Giả Lập HIS Huế Sập Mạng (Chaos Injection)
+            💥 Giả Lập Cơ Sở Huế Mất Mạng
           </button>
           <button class="btn btn-primary" onclick="bookAppointmentAtHue()">
             📅 Đặt Lịch Khám Tại Cơ Sở Huế
           </button>
           <button class="btn btn-success" onclick="runOutboxWorkerReplay()">
-            ⚡ Kích Hoạt Worker Đồng Bộ Bù Outbox
+            ⚡ Chạy Tiến Trình Gửi Bù Đơn Chờ
           </button>
         </div>
 
         <div id="circuit-alert"></div>
 
         <div class="arch-note">
-          <b>Đảm bảo tính sẵn sàng (Availability 99.5%):</b> Lỗi của một phòng khám đơn lẻ bị cô lập tuyệt đối, không làm ảnh hưởng đến các cơ sở còn lại trong chuỗi.
+          <b>Đảm bảo chạy liên tục (≥ 99,5%):</b> Sự cố ở một cơ sở được cô lập hoàn toàn, không làm ảnh hưởng các cơ sở khác.
         </div>
       </div>
 
@@ -812,30 +806,30 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>📡 Giám Sát Trạng Thái Mạch Thời Gian Thực (Resilience Telemetry)</span>
+            <span>📡 Giám Sát Kết Nối Các Cơ Sở</span>
           </div>
-          <span class="badge-driver">Outbox Queue Monitoring</span>
+          <span class="badge-driver">Theo Dõi Hàng Đợi Chờ Bù</span>
         </div>
 
         <div class="grid-3" style="margin-bottom: 20px;">
           <div class="metric-box">
             <div class="metric-value" style="color: var(--success);" id="cb-danang-state">CLOSED</div>
-            <div class="metric-label">HIS Đà Nẵng</div>
+            <div class="metric-label">Cụm Đà Nẵng</div>
           </div>
           <div class="metric-box">
             <div class="metric-value" style="color: var(--success);" id="cb-hue-state">CLOSED</div>
-            <div class="metric-label">HIS Huế</div>
+            <div class="metric-label">Cụm TP. Huế</div>
           </div>
           <div class="metric-box">
             <div class="metric-value" style="color: var(--success);" id="cb-quangnam-state">CLOSED</div>
-            <div class="metric-label">HIS Quảng Nam</div>
+            <div class="metric-label">Cụm Quảng Nam cũ</div>
           </div>
         </div>
 
         <div class="grid-2" style="margin-bottom: 16px;">
           <div class="metric-box">
             <div class="metric-value" style="color: #6366f1;" id="stat-outbox-count">0</div>
-            <div class="metric-label">Sự Kiện Đang Chờ Bù</div>
+            <div class="metric-label">Đơn Đang Chờ Gửi Bù</div>
           </div>
           <div class="metric-box">
             <div class="metric-value" style="color: var(--primary);" id="stat-hue-synced">0</div>
@@ -843,7 +837,7 @@ function renderDashboardHtml() {
           </div>
         </div>
 
-        <label class="form-label">Nhật ký xử lý ngắt mạch & Đồng bộ bù Outbox</label>
+        <label class="form-label">Nhật ký ngắt kết nối và gửi bù đơn chờ</label>
         <div class="code-box" id="circuit-logs">// Sẵn sàng nhận lệnh điều khiển...</div>
       </div>
     </div>
@@ -856,20 +850,20 @@ function renderDashboardHtml() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>📜 Sổ Cái Kiểm Toán Bất Biến (HMAC Chaining & Triggers)</span>
+            <span>📜 Sổ Nhật Ký Chống Sửa Trộm</span>
           </div>
-          <span class="badge-driver">ASR-05 | ADR-0004</span>
+          <span class="badge-driver">Chống Sửa Dữ Liệu</span>
         </div>
         <p class="card-desc">
-          Nhật ký truy cập và sửa đổi bệnh án được bảo vệ bằng 2 tầng: <b>Trigger CSDL cấm lệnh UPDATE/DELETE</b> và <b>Chuỗi băm mật mã HMAC-SHA256 liên hoàn (prev_hash -> current_hash)</b>. Dù Quản trị viên (Root DBA) có can thiệp trực tiếp vào đĩa cứng, hệ thống vẫn phát hiện ngay lập tức.
+          Sổ nhật ký theo dõi được bảo vệ 2 lớp: <b>cấm mọi lệnh sửa/xóa trong cơ sở dữ liệu</b> và <b>chữ ký kiểm tra liên hoàn giữa các dòng</b>. Dù người quản trị sửa lén trực tiếp trên ổ cứng, hệ thống vẫn phát hiện ngay.
         </p>
 
         <div class="btn-group">
           <button class="btn btn-primary" onclick="verifyAuditChain()">
-            🔍 Kiểm Tra Toàn Vẹn Chuỗi Băm HMAC
+            🔍 Kiểm Tra Toàn Vẹn Sổ Nhật Ký
           </button>
           <button class="btn btn-danger" onclick="simulateTamperAttack()">
-            🚨 Giả Lập DBA Gian Lận Sửa Lén CSDL
+            🚨 Giả Lập Sửa Trộm Dữ Liệu Nhật Ký
           </button>
           <button class="btn btn-secondary" onclick="restoreTamper()">
             🔄 Khôi Phục Bản Ghi Gốc
@@ -879,7 +873,7 @@ function renderDashboardHtml() {
         <div id="audit-alert"></div>
 
         <div class="arch-note">
-          <b>Khả năng chống chối bỏ (Non-repudiation):</b> Mỗi bản ghi được bảo vệ bởi khóa bí mật tách biệt khỏi CSDL. Việc kiểm toán có thể thực hiện tự động định kỳ 60 giây một lần bởi Background Worker.
+          <b>Không thể chối bỏ:</b> Mỗi dòng nhật ký được ký bằng khóa bí mật để riêng ngoài cơ sở dữ liệu và được kiểm tra tự động định kỳ.
         </div>
       </div>
 
@@ -889,7 +883,7 @@ function renderDashboardHtml() {
           <div class="card-title">
             <span>🔍 Kết Quả Đối Soát Toàn Vẹn Khối Dữ Liệu</span>
           </div>
-          <span class="badge-driver">Cryptographic Verification</span>
+          <span class="badge-driver">Kiểm Tra Chữ Ký Số</span>
         </div>
 
         <div class="grid-3" style="margin-bottom: 16px;">
@@ -916,7 +910,7 @@ function renderDashboardHtml() {
     <div class="card">
       <div class="card-header">
         <div class="card-title">
-          <span>📋 Danh Sách Nhật Ký Kiểm Toán Gần Nhất (Append-Only Log Stream)</span>
+          <span>📋 Danh Sách Nhật Ký Gần Nhất (Chỉ Được Ghi Thêm)</span>
         </div>
         <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;" onclick="refreshAuditTable()">
           🔄 Làm Mới Bảng
@@ -1014,15 +1008,15 @@ function renderDashboardHtml() {
         const txtAudit = document.getElementById('txt-audit');
         const dotAudit = document.getElementById('dot-audit');
         if (audit.isValid) {
-          txtAudit.innerHTML = 'Audit HMAC: <b>Toàn vẹn</b>';
+          txtAudit.innerHTML = 'Sổ Nhật Ký: <b>An Toàn</b>';
           dotAudit.className = 'dot dot-green';
         } else {
-          txtAudit.innerHTML = 'Audit HMAC: <b style="color:var(--danger)">CẢNH BÁO BỊ SỬA</b>';
+          txtAudit.innerHTML = 'Sổ Nhật Ký: <b style="color:var(--danger)">CẢNH BÁO BỊ SỬA</b>';
           dotAudit.className = 'dot dot-red';
         }
 
         // Lock mode
-        document.getElementById('txt-lock').innerHTML = 'Lock: <b>' + (data.lock_backend || 'Atomic') + '</b>';
+        document.getElementById('txt-lock').innerHTML = 'Khóa Đặt Lịch: <b>Hoạt Động</b>';
 
         // Consent status in tab 3
         const consentBadge = document.getElementById('sec-consent-status');
@@ -1030,12 +1024,12 @@ function renderDashboardHtml() {
         if (data.patient2_consent_danang) {
           consentBadge.innerText = 'ĐÃ CẤP QUYỀN';
           consentBadge.style.color = 'var(--success)';
-          toggleBtn.innerText = '🚫 Thu Hồi Quyền Consent';
+          toggleBtn.innerText = '🚫 Thu Hồi Quyền Chia Sẻ';
           toggleBtn.className = 'btn btn-secondary';
         } else {
           consentBadge.innerText = 'CHƯA CẤP';
           consentBadge.style.color = '#64748b';
-          toggleBtn.innerText = '📝 Cấp Quyền Consent (NĐ 13)';
+          toggleBtn.innerText = '📝 Cấp Quyền Đồng Ý Chia Sẻ';
           toggleBtn.className = 'btn btn-primary';
         }
       } catch (e) {
@@ -1183,7 +1177,7 @@ function renderDashboardHtml() {
           alertBox.innerHTML = '<div class="alert alert-danger">🚫 <b>BỊ TỪ CHỐI (HTTP 403 FORBIDDEN):</b> Vi phạm phân quyền Contextual ABAC. Người dùng thuộc cơ sở khác cố truy cập trái phép hồ sơ Huế khi chưa có Consent. Rò rỉ thông tin = 0 byte. Đã tự động ghi nhật ký kiểm toán vi phạm an ninh!</div>';
         } else if (res.status === 200) {
           document.getElementById('sec-http-status').style.color = 'var(--success)';
-          alertBox.innerHTML = '<div class="alert alert-success">✅ <b>TRUY CẬP HỢP LỆ (HTTP 200 OK):</b> Quyền truy cập được phê duyệt hợp pháp theo Nghị định 13/2023. Bệnh án đã được giải mã AES-256-GCM an toàn trong bộ nhớ!</div>';
+          alertBox.innerHTML = '<div class="alert alert-success">✅ <b>TRUY CẬP HỢP LỆ (HTTP 200 OK):</b> Quyền truy cập được phê duyệt hợp pháp theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. Bệnh án đã được giải mã AES-256-GCM an toàn trong bộ nhớ!</div>';
           const presignedUrl = body.data?.lab_report_presigned_url || body.data?.lab_result_url;
           if (presignedUrl) {
             presignedBox.style.display = 'block';
@@ -1213,7 +1207,7 @@ function renderDashboardHtml() {
           btn.className = 'btn btn-success';
           document.getElementById('circuit-alert').innerHTML = '<div class="alert alert-warning">⚠️ <b>Đã kích hoạt chế độ lỗi cho HIS Huế:</b> Các cuộc gọi sang HIS Huế sẽ bị lỗi / timeout để thử nghiệm Circuit Breaker.</div>';
         } else {
-          btn.innerText = '💥 Giả Lập HIS Huế Sập Mạng (Chaos Injection)';
+          btn.innerText = '💥 Giả Lập Cơ Sở Huế Mất Mạng';
           btn.className = 'btn btn-danger';
           document.getElementById('circuit-alert').innerHTML = '<div class="alert alert-info">Đã khôi phục HIS Huế hoạt động bình thường.</div>';
         }

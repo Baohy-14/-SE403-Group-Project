@@ -12,7 +12,7 @@ Boundary(tb_public, "Untrusted Public Zone (Internet / 4G / Wi-Fi Phòng khám)"
     Person(director, "Ban Giám đốc (Executive Board)", "Theo dõi Dashboard công suất khám, tỷ lệ đồng bộ và vận hành chuỗi 12 phòng khám.")
 }
 
-System_Boundary(tb_medilink, "Trusted MediLink Platform Boundary (Tuân thủ Nghị định 13/2023/NĐ-CP)") {
+System_Boundary(tb_medilink, "Trusted MediLink Platform Boundary (Tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15)") {
     System(medilink, "MediLink Central Platform", "Nền tảng tập trung quản lý đặt lịch chống trùng, liên thông EHR mã hóa AES-256-GCM, phân quyền RBAC+ABAC, Audit HMAC bất biến và ACL chuẩn HL7 FHIR R4.")
 }
 

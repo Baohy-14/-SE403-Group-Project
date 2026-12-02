@@ -2,19 +2,19 @@
 
 - **Môn học:** SE 403 – Thiết kế Kiến trúc Phần mềm
 - **Đề tài 1:** MediLink – Nền tảng đặt lịch khám và hồ sơ sức khỏe điện tử cho chuỗi 12 phòng khám
-- **Sản phẩm bàn giao M1:** Business Goals, Stakeholders & Xung đột, 10 Use Cases chính, Phân loại dữ liệu & Ràng buộc Nghị định 13/2023/NĐ-CP, Cơ sở tính toán tải & nguồn gốc con số, 8 Quality Attribute Scenarios (đủ 6 phần), Utility Tree & Danh mục ASR.
+- **Sản phẩm bàn giao M1:** Business Goals, Stakeholders & Xung đột, 10 Use Cases chính, Phân loại dữ liệu & Ràng buộc Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, Cơ sở tính toán tải & nguồn gốc con số, 8 Quality Attribute Scenarios (đủ 6 phần), Utility Tree & Danh mục ASR.
 
 ---
 
 ## 1. Mục tiêu Kinh doanh Đo lường được (Business Goals – Bước 3)
 
-Chuỗi 12 phòng khám tư nhân tại Đà Nẵng (5 cơ sở), Huế (4 cơ sở) và Quảng Nam (3 cơ sở) đang mất khách hàng và tốn chi phí vận hành do đặt lịch thủ công qua điện thoại/Excel và dữ liệu bệnh án bị cô lập ở từng phòng khám. Ban Giám đốc đặt ra **5 mục tiêu kinh doanh định lượng**:
+Chuỗi 12 phòng khám tư nhân tại TP. Đà Nẵng (8 cơ sở: 5 khu vực trung tâm + 3 khu vực Quảng Nam cũ) và TP. Huế (4 cơ sở) đang mất khách hàng và tốn chi phí vận hành do đặt lịch thủ công qua điện thoại/Excel và dữ liệu bệnh án bị cô lập ở từng phòng khám. Ban Giám đốc đặt ra **5 mục tiêu kinh doanh định lượng**:
 
 | Mã | Mục tiêu kinh doanh | Chỉ số đo lường thành công (KPI) | Thời hạn |
 |:--:|---------------------|----------------------------------|:--------:|
 | **BG-01** | **Chuyển đổi số kênh đặt lịch khám** | Chuyển tối thiểu **65%** tổng lượt đặt hẹn toàn chuỗi từ điện thoại/quầy sang trực tuyến trên MediLink; rút ngắn thời gian hoàn tất đặt lịch trung bình từ 10–15 phút (gọi tổng đài) xuống **≤ 30 giây** thao tác (xác nhận hệ thống **< 1 giây**). | 6 tháng sau vận hành |
 | **BG-02** | **Chấm dứt triệt để sự cố trùng lịch khám** | Giảm tỷ lệ đặt trùng khung giờ bác sĩ (*double-booking*) từ ~4.5% (do ghi Excel/điện thoại chồng chéo) về mức **0.00%** trong mọi khung giờ cao điểm. | Ngay khi Go-Live |
-| **BG-03** | **Liên thông Hồ sơ Sức khỏe Điện tử (EHR) an toàn** | **100%** lịch sử khám, đơn thuốc và kết quả xét nghiệm của bệnh nhân trên 12 cơ sở được định danh thống nhất qua `MPI` và tra cứu liên cơ sở (khi có Consent) trong **< 1.5 giây**, đạt **0 vụ việc** vi phạm Nghị định 13/2023/NĐ-CP. | 3 tháng sau vận hành |
+| **BG-03** | **Liên thông Hồ sơ Sức khỏe Điện tử (EHR) an toàn** | **100%** lịch sử khám, đơn thuốc và kết quả xét nghiệm của bệnh nhân trên 12 cơ sở được định danh thống nhất qua `MPI` và tra cứu liên cơ sở (khi có Consent) trong **< 1.5 giây**, đạt **0 vụ việc** vi phạm Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. | 3 tháng sau vận hành |
 | **BG-04** | **Tối ưu chi phí M&A và bảo tồn đầu tư phần mềm cũ** | Giữ nguyên 3 hệ thống HIS đang chạy tại 12 cơ sở (tiết kiệm hàng tỷ đồng chi phí thay mới); khi mua thêm cơ sở thứ 13 dùng phần mềm HIS thứ 4, thời gian tích hợp kỹ thuật **≤ 2 tuần công (10 ngày công)** mà không sửa lõi hệ thống. | Xuyên suốt vòng đời |
 | **BG-05** | **Đảm bảo vận hành liên tục, cô lập sự cố chi nhánh** | Độ sẵn sàng (*Availability*) của cổng đặt lịch đạt **≥ 99.5%** trong khung giờ hoạt động (07:00–21:00 hằng ngày); sự cố mất mạng hoặc hỏng máy chủ HIS tại 1 cơ sở **không làm gián đoạn (0% ảnh hưởng)** việc đặt lịch ở 11 cơ sở còn lại. | Xuyên suốt vòng đời |
 
@@ -30,11 +30,11 @@ Chuỗi 12 phòng khám tư nhân tại Đà Nẵng (5 cơ sở), Huế (4 cơ s
 | 4 | **Quản lý cơ sở** (*Clinic Managers*) | Điều hành hoạt động khám chữa bệnh tại từng phòng khám địa phương. | Khi đường truyền Internet hoặc máy chủ HIS tại cơ sở gặp trục trặc, dữ liệu lịch hẹn không bị mất trắng và đồng bộ lại trơn tru. | **Availability, Reliability** |
 | 5 | **Ban Giám đốc** (*Executive Board*) | Chủ đầu tư chuỗi 12 phòng khám, quyết định mở rộng chi nhánh mới. | Xem Dashboard công suất khám theo thời gian thực; chi phí hạ tầng hợp lý; mở rộng thêm phòng khám mới nhanh, không rủi ro pháp lý. | **Modifiability, Interoperability, Cost-efficiency** |
 | 6 | **Bộ phận IT / Vận hành** (*IT Team*) | Phát triển, tích hợp HIS, vận hành container, giám sát và xử lý sự cố. | Kiến trúc rành mạch, dễ debug lỗi tích hợp giữa JSON/XML/RPC, dễ triển khai và không bị quá tải vận hành. | **Maintainability, Interoperability, Observability** |
-| 7 | **Cơ quan Quản lý Y tế & Pháp luật** | Sở Y tế, cơ quan giám sát tuân thủ bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP). | Dữ liệu sức khỏe nhạy cảm được mã hóa, chỉ truy cập khi có sự đồng ý hợp pháp, nhật ký kiểm toán lưu vết 100% và không thể chỉnh sửa. | **Security, Privacy, Auditability** |
+| 7 | **Cơ quan Quản lý Y tế & Pháp luật** | Sở Y tế, cơ quan giám sát tuân thủ bảo vệ dữ liệu cá nhân (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15). | Dữ liệu sức khỏe nhạy cảm được mã hóa, chỉ truy cập khi có sự đồng ý hợp pháp, nhật ký kiểm toán lưu vết 100% và không thể chỉnh sửa. | **Security, Privacy, Auditability** |
 
 > **Tự kiểm tra Bước 3 – Hai stakeholder nào có mối quan tâm xung đột nhau và kiến trúc giải quyết thế nào?**
 > 1. **Bác sĩ / Bệnh nhân** *(muốn truy xuất bệnh sử liên cơ sở tức thì, ít bước xác nhận để khám nhanh – Performance & Usability)* **XUNG ĐỘT VỚI** **Cơ quan Quản lý Pháp luật / An ninh CNTT** *(đòi hỏi kiểm tra phân quyền nhiều lớp, kiểm tra sự đồng ý Consent, giải mã dữ liệu và ghi vết kiểm toán đầy đủ – Security & Privacy)*.
->    - *Cách giải quyết trong kiến trúc:* Lưu cờ Consent có chỉ mục sẵn trong bảng `patient_consents`, kiểm tra Contextual ABAC ngay trên RAM/SQLite trong `< 3 ms`, giải mã `AES-256-GCM` bằng `node:crypto` tăng tốc phần cứng C++ và dùng Pre-signed URL 120s cho file PDF để vừa tuân thủ tuyệt đối Nghị định 13/2023, vừa giữ thời gian tải bệnh án `< 100 ms`.
+>    - *Cách giải quyết trong kiến trúc:* Lưu cờ Consent có chỉ mục sẵn trong bảng `patient_consents`, kiểm tra Contextual ABAC ngay trên RAM/SQLite trong `< 3 ms`, giải mã `AES-256-GCM` bằng `node:crypto` tăng tốc phần cứng C++ và dùng Pre-signed URL 120s cho file PDF để vừa tuân thủ tuyệt đối Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, vừa giữ thời gian tải bệnh án `< 100 ms`.
 > 2. **Ban Giám đốc** *(muốn vẫn nhận đặt lịch online cho cơ sở Huế ngay cả khi máy chủ HIS Huế mất mạng để không mất doanh thu – Availability)* **XUNG ĐỘT VỚI** **Lễ tân / Quản lý cơ sở Huế** *(sợ lịch nhận trên mây chưa kịp đẩy về phần mềm HIS tại quầy gây lệch lịch – Immediate Consistency)*.
 >    - *Cách giải quyết:* Tách quỹ slot Online do MediLink kiểm soát khóa chuẩn kết hợp **Circuit Breaker + Transactional Outbox** tự động đồng bộ bù có điều tiết nhịp độ ngay khi mạng Huế khôi phục (`ADR-007`).
 
@@ -59,22 +59,22 @@ Chuỗi 12 phòng khám tư nhân tại Đà Nẵng (5 cơ sở), Huế (4 cơ s
 
 ---
 
-### 3.2. Phân loại Dữ liệu Y tế & Ràng buộc Pháp lý theo Nghị định 13/2023/NĐ-CP (MediLink Mục 1)
+### 3.2. Phân loại Dữ liệu Y tế & Ràng buộc Pháp lý theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (MediLink Mục 1)
 
 #### Bảng Phân loại Dữ liệu 3 Cấp độ
 
-| Cấp độ | Phân loại theo Nghị định 13/2023/NĐ-CP | Các trường dữ liệu cụ thể trong MediLink | Biện pháp bảo vệ kiến trúc áp dụng |
+| Cấp độ | Phân loại theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 | Các trường dữ liệu cụ thể trong MediLink | Biện pháp bảo vệ kiến trúc áp dụng |
 |:------:|----------------------------------------|------------------------------------------|------------------------------------|
 | **Mức 1** | **Dữ liệu Công khai** (*Public Data*) | Tên & địa chỉ 12 phòng khám, danh mục chuyên khoa, họ tên & học vị bác sĩ, khung giờ trống (`AVAILABLE`/`BOOKED`), bảng giá khám niêm yết. | Cho phép truy cập không cần đăng nhập; được phép lưu trên Read-Through Cache (`slotCache.js`) để tối ưu tốc độ tìm kiếm. |
-| **Mức 2** | **Dữ liệu Cá nhân Cơ bản** *(Khoản 3 Điều 2 NĐ 13/2023)* | Họ tên bệnh nhân, ngày sinh, giới tính, số điện thoại, email, mã định danh `MPI`, mã lịch hẹn, trạng thái đặt cọc. | Bắt buộc truyền qua HTTPS/TLS 1.3; xác thực JWT; Lễ tân chỉ xem được dữ liệu hành chính phát sinh tại đúng `facility_id` của mình; ẩn thông tin cá nhân trên Dashboard lãnh đạo. |
-| **Mức 3** | **Dữ liệu Cá nhân Nhạy cảm – Tình trạng sức khỏe** *(Khoản 4a Điều 2 NĐ 13/2023)* | Tiền sử bệnh lý, mã chẩn đoán ICD-10 (`diagnosis`), ghi chú khám lâm sàng (`clinical_notes`), đơn thuốc (`prescription`), tóm tắt & tệp PDF/ảnh kết quả xét nghiệm (`lab_summary`, `lab_file`). | **Kiểm soát nghiêm ngặt nhất:** (1) Bắt buộc có Consent tường minh khi chia sẻ liên cơ sở; (2) Che hoàn toàn (`[REDACTED]`) trước nhân viên lễ tân; (3) Mã hóa xác thực cấp trường `AES-256-GCM` trong DB + mã hóa tệp trên Object Storage kèm Pre-signed URL 120s; (4) Ghi 100% thao tác vào Audit Log bất biến. |
+| **Mức 2** | **Dữ liệu Cá nhân Cơ bản** *(Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15)* | Họ tên bệnh nhân, ngày sinh, giới tính, số điện thoại, email, mã định danh `MPI`, mã lịch hẹn, trạng thái đặt cọc. | Bắt buộc truyền qua HTTPS/TLS 1.3; xác thực JWT; Lễ tân chỉ xem được dữ liệu hành chính phát sinh tại đúng `facility_id` của mình; ẩn thông tin cá nhân trên Dashboard lãnh đạo. |
+| **Mức 3** | **Dữ liệu Cá nhân Nhạy cảm – Tình trạng sức khỏe** *(Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15)* | Tiền sử bệnh lý, mã chẩn đoán ICD-10 (`diagnosis`), ghi chú khám lâm sàng (`clinical_notes`), đơn thuốc (`prescription`), tóm tắt & tệp PDF/ảnh kết quả xét nghiệm (`lab_summary`, `lab_file`). | **Kiểm soát nghiêm ngặt nhất:** (1) Bắt buộc có Consent tường minh khi chia sẻ liên cơ sở; (2) Che hoàn toàn (`[REDACTED]`) trước nhân viên lễ tân; (3) Mã hóa xác thực cấp trường `AES-256-GCM` trong DB + mã hóa tệp trên Object Storage kèm Pre-signed URL 120s; (4) Ghi 100% thao tác vào Audit Log bất biến. |
 
-#### Trích xuất 5 Ràng buộc Kỹ thuật Bắt buộc (Technical Constraints) từ Nghị định 13/2023/NĐ-CP
+#### Trích xuất 5 Ràng buộc Kỹ thuật Bắt buộc (Technical Constraints) từ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15
 
-1. **`C-01` – Ràng buộc Sự đồng ý Tường minh & Có thể Thu hồi (*Điều 11 & Điều 14 NĐ 13/2023*):** Hệ thống không được mặc định mở thông suốt bệnh án cá nhân cho mọi nhân viên y tế toàn chuỗi; bắt buộc có bảng quản lý trạng thái đồng ý theo mục đích và cơ sở (`patient_consents`), cho phép bệnh nhân cấp hoặc rút lại quyền chia sẻ bất cứ lúc nào.
-2. **`C-02` – Ràng buộc Mã hóa Dữ liệu Nhạy cảm & Tách biệt Khóa (*Khoản 2b Điều 27 NĐ 13/2023*):** Các trường bệnh án nhạy cảm và tệp kết quả xét nghiệm bắt buộc phải được mã hóa khi truyền (`TLS 1.3`) và khi lưu trữ (`AES-256-GCM` ở tầng ứng dụng); khóa giải mã (`DATA_ENCRYPTION_KEY`) phải tách rời khỏi cơ sở dữ liệu.
-3. **`C-03` – Ràng buộc Phân quyền Đặc quyền Tối thiểu theo Cơ sở (*Khoản 2a Điều 27 NĐ 13/2023*):** Phải kết hợp kiểm tra vai trò (`RBAC`) với thuộc tính phạm vi cơ sở (`Contextual ABAC: user.facility_id == resource.facility_id`) và giảm thiểu dữ liệu hiển thị (*Data Minimization*) đối với nhân sự hành chính/lễ tân.
-4. **`C-04` – Ràng buộc Lưu vết Kiểm toán Bất biến & Phản ứng Vi phạm 72 giờ (*Điều 23 & Điều 27 NĐ 13/2023*):** 100% hành vi đọc, ghi, tải tệp hoặc truy cập bị từ chối trên dữ liệu nhạy cảm phải được ghi vào nhật ký kiểm toán chỉ cho phép ghi thêm (*Append-only*), có cơ chế mật mã (`HMAC-SHA256 Hash Chain`) phát hiện mọi can thiệp sửa/xóa trái phép để kịp thời lập hồ sơ thông báo vi phạm trong hạn 72 giờ.
+1. **`C-01` – Ràng buộc Sự đồng ý Tường minh & Có thể Thu hồi (*Điều 11 & Điều 14 Luật 91/2025/QH15*):** Hệ thống không được mặc định mở thông suốt bệnh án cá nhân cho mọi nhân viên y tế toàn chuỗi; bắt buộc có bảng quản lý trạng thái đồng ý theo mục đích và cơ sở (`patient_consents`), cho phép bệnh nhân cấp hoặc rút lại quyền chia sẻ bất cứ lúc nào.
+2. **`C-02` – Ràng buộc Mã hóa Dữ liệu Nhạy cảm & Tách biệt Khóa (*Khoản 2b Điều 27 Luật 91/2025/QH15*):** Các trường bệnh án nhạy cảm và tệp kết quả xét nghiệm bắt buộc phải được mã hóa khi truyền (`TLS 1.3`) và khi lưu trữ (`AES-256-GCM` ở tầng ứng dụng); khóa giải mã (`DATA_ENCRYPTION_KEY`) phải tách rời khỏi cơ sở dữ liệu.
+3. **`C-03` – Ràng buộc Phân quyền Đặc quyền Tối thiểu theo Cơ sở (*Khoản 2a Điều 27 Luật 91/2025/QH15*):** Phải kết hợp kiểm tra vai trò (`RBAC`) với thuộc tính phạm vi cơ sở (`Contextual ABAC: user.facility_id == resource.facility_id`) và giảm thiểu dữ liệu hiển thị (*Data Minimization*) đối với nhân sự hành chính/lễ tân.
+4. **`C-04` – Ràng buộc Lưu vết Kiểm toán Bất biến & Phản ứng Vi phạm 72 giờ (*Điều 23 & Điều 27 Luật 91/2025/QH15*):** 100% hành vi đọc, ghi, tải tệp hoặc truy cập bị từ chối trên dữ liệu nhạy cảm phải được ghi vào nhật ký kiểm toán chỉ cho phép ghi thêm (*Append-only*), có cơ chế mật mã (`HMAC-SHA256 Hash Chain`) phát hiện mọi can thiệp sửa/xóa trái phép để kịp thời lập hồ sơ thông báo vi phạm trong hạn 72 giờ.
 5. **`C-05` – Ràng buộc Không Lộ Đường dẫn Tĩnh Tệp Y tế:** Tệp PDF xét nghiệm và hình ảnh chẩn đoán không được đặt ở thư mục web tĩnh công khai; chỉ được tải qua Pre-signed URL có chữ ký mật mã và thời hạn ngắn (≤ 120 giây).
 
 #### Các Ràng buộc Kỹ thuật, Kinh doanh & Tổ chức Khác
@@ -87,7 +87,7 @@ Chuỗi 12 phòng khám tư nhân tại Đà Nẵng (5 cơ sở), Huế (4 cơ s
 
 > **Tự kiểm tra Bước 4 – Constraint khác Requirement ở điểm nào? Cho ví dụ cụ thể trong MediLink.**
 > - **Requirement (Yêu cầu):** Mô tả *hệ thống cần đạt được chức năng hoặc mức chất lượng gì* (kiến trúc sư **được tự do lựa chọn giải pháp thiết kế** để đạt mục tiêu đó). *Ví dụ:* "Khi 50 người cùng đặt 1 khung giờ, không được xảy ra double-booking" — nhóm có quyền tự do cân nhắc chọn Redis Lock, DB Lock hay Queue.
-> - **Constraint (Ràng buộc):** Là *quyết định thiết kế đã bị khóa cứng trước bởi pháp luật, môi trường di sản hoặc nguồn lực*, kiến trúc sư **không có quyền thương lượng hay thay đổi**, chỉ có thể tuân thủ. *Ví dụ:* (1) Pháp luật Nghị định 13/2023 bắt buộc dữ liệu sức khỏe là dữ liệu nhạy cảm phải mã hóa và lưu log truy cập (`C-02`, `C-04`); (2) HIS cơ sở Huế chỉ nhận giao thức `SOAP 1.1 / XML` chứ không thể bắt phòng khám Huế viết lại sang REST/JSON (`C-06`).
+> - **Constraint (Ràng buộc):** Là *quyết định thiết kế đã bị khóa cứng trước bởi pháp luật, môi trường di sản hoặc nguồn lực*, kiến trúc sư **không có quyền thương lượng hay thay đổi**, chỉ có thể tuân thủ. *Ví dụ:* (1) Pháp luật Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 bắt buộc dữ liệu sức khỏe là dữ liệu nhạy cảm phải mã hóa và lưu log truy cập (`C-02`, `C-04`); (2) HIS cơ sở Huế chỉ nhận giao thức `SOAP 1.1 / XML` chứ không thể bắt phòng khám Huế viết lại sang REST/JSON (`C-06`).
 
 ---
 
@@ -200,7 +200,7 @@ Utility Tree – Nền tảng MediLink
 │   ├── [QAS-02 -> ASR-02] (H, H) HIS Huế ngừng hoạt động 2 giờ -> 11 cơ sở khác 100% OK, Huế mở CB & lưu Outbox <= 50ms
 │   └── [QAS-08]           (M, M) Cổng SMS/Zalo lỗi 503 tạm thời -> không chặn đặt lịch, Worker retry Backoff thành công
 │
-├── Security, Privacy & Auditability (Nghị định 13/2023/NĐ-CP)
+├── Security, Privacy & Auditability (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15)
 │   ├── [QAS-03 -> ASR-03] (H, H) Lễ tân Đà Nẵng xem bệnh án Huế -> chặn 403 <= 50ms, 0 byte lộ, ghi Audit Log 100%
 │   └── [QAS-05]           (H, M) Chống sửa/xóa Audit Log & mã hóa bệnh án -> Trigger + HMAC phát hiện 100% < 10ms
 │
@@ -217,7 +217,7 @@ Utility Tree – Nền tảng MediLink
 |:-----------:|---------|:-----------------------:|:----------------------:|--------------------------|
 | **`QAS-01`** | Consistency | **`(H, H)`** | **CÓ (`ASR-01`)** | Trùng lịch khám phá hủy uy tín phòng khám (`H`); kiểm soát đồng thời giữa nhiều request, khóa phân tán và đồng bộ HIS ngoài rất dễ gây race condition hoặc nghẽn khóa (`H`). |
 | **`QAS-02`** | Availability | **`(H, H)`** | **CÓ (`ASR-02`)** | Sập dây chuyền 12 phòng khám gây thiệt hại nặng (`H`); đòi hỏi thiết kế Circuit Breaker theo từng cơ sở, Outbox bền vững và chống Thundering Herd khi hồi phục (`H`). |
-| **`QAS-03`** | Security & Privacy | **`(H, H)`** | **CÓ (`ASR-03`)** | Vi phạm Nghị định 13/2023 chịu chế tài pháp lý nghiêm khắc (`H`); phân quyền đa cơ sở + kiểm tra Consent + che dữ liệu nhạy cảm phải xuyên suốt từ Gateway tới DB (`H`). |
+| **`QAS-03`** | Security & Privacy | **`(H, H)`** | **CÓ (`ASR-03`)** | Vi phạm Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 chịu chế tài pháp lý nghiêm khắc (`H`); phân quyền đa cơ sở + kiểm tra Consent + che dữ liệu nhạy cảm phải xuyên suốt từ Gateway tới DB (`H`). |
 | **`QAS-04`** | Interoperability | **`(H, H)`** | **CÓ (`ASR-04`)** | Quyết định khả năng mở rộng chuỗi M&A (`H`); nếu không tách kiến trúc Hexagonal + ACL + Canonical FHIR ngay từ đầu thì về sau phải đập đi xây lại toàn bộ Core (`H`). |
 | `QAS-05` | Security / Integrity | `(H, M)` | Kịch bản bổ trợ trọng yếu | Rất quan trọng về pháp lý (`H`), rủi ro kỹ thuật mức `M` vì thuật toán chuỗi băm `HMAC-SHA256` + SQL Trigger hoàn toàn xác định, gắn liền cùng thiết kế của `ASR-03`. |
 | `QAS-07` | Reliability | `(H, M)` | Kịch bản bổ trợ trọng yếu | Tránh đặt trùng/thu cọc trùng cho khách (`H`), độ khó kỹ thuật mức `M` và được hiện thực tích hợp trực tiếp trong cùng pipeline với `ASR-01`. |

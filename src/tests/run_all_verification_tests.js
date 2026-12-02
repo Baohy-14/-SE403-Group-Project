@@ -82,7 +82,7 @@ async function runAllTests() {
         passed: t2.passed
       },
       {
-        id: 'ASR-03 / NĐ 13',
+        id: 'ASR-03 / Luật 91/2025',
         qa: 'Security ABAC, Consent & AES-256-GCM',
         sla: 'Chặn chéo 403, Mã hóa DB, Signed PDF',
         measured: `HTTP 403 (${t3.abacCheckLatencyMs}ms), AES-GCM=true`,

@@ -2,7 +2,7 @@
 
 - **Trạng thái (Status):** Accepted
 - **Ngày quyết định (Date):** 2026-11-09 (Mốc M2)
-- **Truy vết ASR (Traces to):** `ASR-03` (Bảo mật & chống truy cập trái phép dữ liệu nhạy cảm), `QAS-06` (Hiệu năng tải tóm tắt EHR), Ràng buộc `C-02` & `C-05` (Nghị định 13/2023/NĐ-CP)
+- **Truy vết ASR (Traces to):** `ASR-03` (Bảo mật & chống truy cập trái phép dữ liệu nhạy cảm), `QAS-06` (Hiệu năng tải tóm tắt EHR), Ràng buộc `C-02` & `C-05` (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15)
 - **Người đề xuất:** Trần Tiến Danh (Prototype Lead) & Lê Viết Nghĩa (Requirements Owner)
 - **Người phản biện & phê duyệt:** Nguyễn Đức Bảo Hy, Nguyễn Quang Trường
 
@@ -52,7 +52,7 @@ Nhóm quyết định chọn **Phương án 3: Lưu trữ tệp kết quả xét
 ### Tích cực (Positive)
 - **Giữ cho RDBMS cực kỳ gọn nhẹ & tốc độ cao:** Truy vấn tóm tắt hồ sơ bệnh án chỉ đọc vài trăm byte văn bản, không bị ảnh hưởng bởi kích thước file ảnh/PDF.
 - **Bảo mật hai lớp cho tệp y tế nhạy cảm:** Tệp trên đĩa được mã hóa nhị phân `AES-256-GCM`; đường dẫn tải về tự hủy sau 120 giây và không thể sửa đổi tham số (`Test 3` chứng minh sửa 1 ký tự chữ ký lập tức bị chặn `HTTP 403`).
-- **Dễ mở rộng hạ tầng:** Khi lên Production chỉ cần trỏ cấu hình bucket sang AWS S3 / Viettel Cloud Object Storage / MinIO nội bộ tại Việt Nam để tuân thủ Nghị định 13/2023/NĐ-CP.
+- **Dễ mở rộng hạ tầng:** Khi lên Production chỉ cần trỏ cấu hình bucket sang AWS S3 / Viettel Cloud Object Storage / MinIO nội bộ tại Việt Nam để tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.
 
 ### Tiêu cực & Biện pháp giảm thiểu (Negative & Mitigations)
 - **Hệ quả tiêu cực 1:** Không có giao dịch ACID chung giữa việc lưu dòng `medical_records` trong RDBMS và việc ghi file lên Object Storage (có thể sinh ra file mồ côi *orphan object* nếu ghi file xong nhưng bước lưu DB bị lỗi).

@@ -10,7 +10,7 @@
 
 ## 1. Bối cảnh (Context)
 
-Hệ thống **MediLink** phục vụ chuỗi 12 phòng khám tư nhân tại Đà Nẵng (5 cơ sở), Huế (4 cơ sở) và Quảng Nam (3 cơ sở), kết nối với 3 hệ thống phần mềm quản lý phòng khám (HIS) không đồng nhất. Lưu lượng ước tính khoảng 1.500–2.500 lượt đặt khám/ngày, đỉnh điểm giờ mở lịch buổi sáng có thể xảy ra 50 bệnh nhân cùng đặt 1 khung giờ của bác sĩ chuyên khoa đầu ngành (`ASR-01`).
+Hệ thống **MediLink** phục vụ chuỗi 12 phòng khám tư nhân tại TP. Đà Nẵng (8 cơ sở: 5 khu vực trung tâm + 3 khu vực Quảng Nam cũ) và TP. Huế (4 cơ sở), kết nối với 3 hệ thống phần mềm quản lý phòng khám (HIS) không đồng nhất. Lưu lượng ước tính khoảng 1.500–2.500 lượt đặt khám/ngày, đỉnh điểm giờ mở lịch buổi sáng có thể xảy ra 50 bệnh nhân cùng đặt 1 khung giờ của bác sĩ chuyên khoa đầu ngành (`ASR-01`).
 
 Đồng thời, dự án có ràng buộc thực tế nghiêm ngặt:
 - Đội ngũ phát triển gồm **4 sinh viên** thực hiện trong **15 tuần**.

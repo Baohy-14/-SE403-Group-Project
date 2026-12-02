@@ -10,7 +10,7 @@
 
 | Thứ tự | Người trình bày | Slides phụ trách | Thời lượng | Nội dung trọng tâm |
 |:------:|-----------------|:----------------:|:----------:|--------------------|
-| **Phần 1** | **Lê Viết Nghĩa** (*Req & Doc Owner*) | Slide 1 → Slide 4 | **3.5 phút** | Bối cảnh chuỗi 12 phòng khám, Business Goals, phân tích Nghị định 13/2023/NĐ-CP và 5 ràng buộc kỹ thuật. |
+| **Phần 1** | **Lê Viết Nghĩa** (*Req & Doc Owner*) | Slide 1 → Slide 4 | **3.5 phút** | Bối cảnh chuỗi 12 phòng khám, Business Goals, phân tích Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và 5 ràng buộc kỹ thuật. |
 | **Phần 2** | **Nguyễn Đức Bảo Hy** (*Lead Architect*) | Slide 5 → Slide 9 | **4.5 phút** | Utility Tree, 4 ASR `(H, H)`, lựa chọn Tactics/Style (`ADR-001`..`007`), sơ đồ C4/Deployment và nâng cấp ATAM từ v1 lên v2. |
 | **Phần 3** | **Trần Tiến Danh** (*Prototype Lead*) | Slide 10 → Slide 11 + **Live Demo** | **6.0 phút** | Ánh xạ 1:1 từ C4 sang mã nguồn `src/` & `docker-compose.yml`; chạy trực tiếp kịch bản Concurrency, tắt HIS Huế và kiểm tra bản mã SQLite. |
 | **Phần 4** | **Nguyễn Quang Trường** (*QA/Test Lead*) | Slide 12 → Slide 15 | **4.0 phút** | Cơ sở tính toán Response Measure, phân tích số liệu đo thật trên phần cứng nhóm, bài học kinh nghiệm và tổng kết. |
@@ -25,16 +25,16 @@
 - **Nhóm thực hiện:** Trần Tiến Danh – Lê Viết Nghĩa – Nguyễn Đức Bảo Hy – Nguyễn Quang Trường
 
 ### Slide 2 – Bối cảnh Bài toán & Vì sao Không phải CRUD Thông thường (*Lê Viết Nghĩa*)
-- Chuỗi **12 phòng khám** tại Đà Nẵng (5), Huế (4), Quảng Nam (3) đang đặt lịch qua điện thoại/Excel → trùng lịch ~4.5%.
+- Chuỗi **12 phòng khám** tại TP. Đà Nẵng (5 cơ sở trung tâm + 3 cơ sở Quảng Nam cũ) và TP. Huế (4) đang đặt lịch qua điện thoại/Excel → trùng lịch ~4.5%.
 - **3 hệ thống HIS di sản dị thể** không cho phép sửa DB: REST/JSON (UUID), SOAP 1.1/XML (`HUE-BN-xxx`), Custom RPC (`ma_bn_noi_bo` số nguyên).
-- Đứt mạng 2 giờ ở 1 chi nhánh dễ kéo treo toàn chuỗi; dữ liệu bệnh án nhạy cảm chịu chế tài nghiêm khắc của **Nghị định 13/2023/NĐ-CP**.
+- Đứt mạng 2 giờ ở 1 chi nhánh dễ kéo treo toàn chuỗi; dữ liệu bệnh án nhạy cảm chịu chế tài nghiêm khắc của **Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15**.
 
 ### Slide 3 – Business Goals & Hóa giải Xung đột Stakeholders (*Lê Viết Nghĩa*)
 - **KPI cốt lõi:** `Double-booking = 0.00%`; `Availability ≥ 99.5%` giờ làm việc; tích hợp HIS thứ 4 `≤ 2 tuần công`; `0` vi phạm dữ liệu cá nhân.
 - **Xung đột chính:** Bác sĩ cần mở bệnh sử liên cơ sở tức thì **↔** Pháp luật đòi hỏi Consent, phân quyền cơ sở và mã hóa nhiều lớp.
 
-### Slide 4 – Phân loại Dữ liệu & 5 Constraints từ Nghị định 13/2023/NĐ-CP (*Lê Viết Nghĩa*)
-- Bảng 3 mức: *Công khai* → *Cá nhân cơ bản* → *Cá nhân nhạy cảm sức khỏe (Điều 2 NĐ 13)*.
+### Slide 4 – Phân loại Dữ liệu & 5 Constraints từ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (*Lê Viết Nghĩa*)
+- Bảng 3 mức: *Công khai* → *Cá nhân cơ bản* → *Cá nhân nhạy cảm sức khỏe (Điều 2 Luật 91/2025)*.
 - **5 Ràng buộc kỹ thuật (`C-01` → `C-05`):** Bảng `patient_consents` tường minh; mã hóa cấp trường `AES-256-GCM` tách khóa; ABAC theo `facility_id` + che `[REDACTED]` với lễ tân; Object Storage + Pre-signed URL 120s cho file PDF; Audit Log chỉ ghi thêm (Trigger + HMAC).
 
 ### Slide 5 – Nguồn gốc Con số Định lượng & Utility Tree (*Nguyễn Đức Bảo Hy*)

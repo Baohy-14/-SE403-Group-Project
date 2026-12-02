@@ -57,7 +57,7 @@ class MediLinkDatabase {
         PRIMARY KEY (mpi_id, facility_id)
       );
 
-      -- Explicit Patient Consent per Nghị định 13/2023/NĐ-CP (Điều 11)
+      -- Explicit Patient Consent per Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (Điều 11)
       CREATE TABLE IF NOT EXISTS patient_consents (
         patient_id TEXT NOT NULL,
         granted_facility_id TEXT NOT NULL,
@@ -198,9 +198,9 @@ class MediLinkDatabase {
     );
     // 12 clinics across 3 regions (5 in Da Nang, 4 in Hue, 3 in Quang Nam) + 1 expansion clinic (Hoi An - HIS #4)
     insertFac.run('FAC_DANANG', 'Cụm 5 Phòng khám Đa khoa MediLink Đà Nẵng', 'Đà Nẵng', 5, 'HIS_DANANG_REST');
-    insertFac.run('FAC_HUE', 'Cụm 4 Phòng khám Đa khoa MediLink Huế', 'Thừa Thiên Huế', 4, 'HIS_HUE_XML');
-    insertFac.run('FAC_QUANGNAM', 'Cụm 3 Phòng khám Đa khoa MediLink Quảng Nam', 'Quảng Nam', 3, 'HIS_QUANGNAM_CUSTOM');
-    insertFac.run('FAC_HOIAN', 'Phòng khám Quốc tế Hội An (Mở rộng HIS thứ 4)', 'Quảng Nam', 1, 'HIS_GENERIC4_FHIR');
+    insertFac.run('FAC_HUE', 'Cụm 4 Phòng khám Đa khoa MediLink Huế', 'TP. Huế', 4, 'HIS_HUE_XML');
+    insertFac.run('FAC_QUANGNAM', 'Cụm 3 Phòng khám Đa khoa Khu vực Quảng Nam (TP. Đà Nẵng)', 'TP. Đà Nẵng (Quảng Nam cũ)', 3, 'HIS_QUANGNAM_CUSTOM');
+    insertFac.run('FAC_HOIAN', 'Phòng khám Quốc tế Hội An – TP. Đà Nẵng (Mở rộng HIS thứ 4)', 'TP. Đà Nẵng (Quảng Nam cũ)', 1, 'HIS_GENERIC4_FHIR');
 
     const insertUser = this.sqlite.prepare(
       'INSERT INTO users (id, username, role, facility_id, mpi_id, full_name) VALUES (?, ?, ?, ?, ?, ?)'

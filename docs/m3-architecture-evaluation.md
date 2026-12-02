@@ -44,7 +44,7 @@ Dựa trên phương pháp **ATAM (*Architecture Tradeoff Analysis Method*)** c�
   - **Sensitivity Point `S-03` (Vị trí lưu trữ các khóa bí mật `DATA_ENCRYPTION_KEY` và `HMAC_AUDIT_SECRET`):** Toàn bộ tính bảo mật của bản mã `AES-256-GCM` và tính chống giả mạo của chuỗi `HMAC` phụ thuộc tuyệt đối vào việc 2 khóa này phải nằm ngoài tệp cơ sở dữ liệu (truyền qua biến môi trường cách ly / Secret Manager).
   - **Trade-off Point `T-03` (*Confidentiality / Encryption At-Rest* vs *SQL Query Flexibility*):** Mã hóa xác thực `AES-256-GCM` với IV ngẫu nhiên cho các cột chẩn đoán và đơn thuốc đảm bảo kẻ lấy trộm file DB không đọc được gì, nhưng đánh đổi lại là không thể viết câu lệnh SQL `WHERE diagnosis LIKE '%tiểu đường%'` trực tiếp trên CSDL.
   - **Risk `R-03` (Lỗ hổng Xem lén tại Cùng cơ sở, Thiếu kiểm tra Consent Liên cơ sở & Phát hiện Chậm khi DBA Sửa Log):**
-    1. Ở bản v1, lễ tân Đà Nẵng tuy bị chặn xem bệnh án Huế nhưng lại xem được toàn bộ chẩn đoán nhạy cảm của bệnh nhân khám tại Đà Nẵng (vi phạm nguyên tắc tối thiểu hóa dữ liệu của Nghị định 13/2023).
+    1. Ở bản v1, lễ tân Đà Nẵng tuy bị chặn xem bệnh án Huế nhưng lại xem được toàn bộ chẩn đoán nhạy cảm của bệnh nhân khám tại Đà Nẵng (vi phạm nguyên tắc tối thiểu hóa dữ liệu của Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15).
     2. Bác sĩ Đà Nẵng xem hồ sơ Huế chưa kiểm tra tường minh bảng `patient_consents` của bệnh nhân.
     3. Bảng `audit_logs` chưa cài Trigger chặn `UPDATE/DELETE` ở tầng CSDL và chưa có tiến trình nền quét kiểm định chuỗi băm định kỳ.
   - **Non-Risk `NR-03`:** `abacMiddleware.js` luôn đọc `record.facility_id` trực tiếp từ CSDL thay vì đọc tham số từ request của client, loại bỏ hoàn toàn nguy cơ giả mạo tham số đầu vào.

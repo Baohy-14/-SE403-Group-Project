@@ -31,7 +31,7 @@ AUDIT -> AUDIT: current_hash = HMAC_SHA256(SECRET, prev_hash | timestamp | actor
 AUDIT -> DB: INSERT INTO audit_logs (...) [SQLite Trigger cấm UPDATE/DELETE]
 ABAC --> REC_DN: HTTP 403 Forbidden (CROSS_FACILITY_ACCESS_FORBIDDEN - Rò rỉ = 0 byte)
 
-== Kịch bản B (Nghị định 13/2023): Bác sĩ liên cơ sở đọc EHR khi đã có Consent của Bệnh nhân ==
+== Kịch bản B (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15): Bác sĩ liên cơ sở đọc EHR khi đã có Consent của Bệnh nhân ==
 DOC_DN -> ABAC: GET /api/ehr/records/REC-HUE-5544\n[Authorization: Bearer <JWT role=DOCTOR, facility_id=FAC_DANANG>]
 ABAC -> DB: SELECT is_active FROM patient_consents WHERE patient_id='user_pat_02' AND granted_facility_id='FAC_DANANG'
 DB --> ABAC: { is_active: 1 } (Đã được bệnh nhân cấp quyền liên thông)

@@ -637,8 +637,8 @@ function renderDashboardHtml() {
           <button class="btn btn-primary" onclick="runRaceTwoUsers()">
             ⚡ 2 Bệnh Nhân Đặt Cùng Lúc (+2ms)
           </button>
-          <button class="btn btn-secondary" onclick="runStressRace(20)">
-            🔥 Thử 20 Người Đặt Cùng Lúc
+          <button class="btn btn-secondary" onclick="runStressRace(50)">
+            🔥 Thử 50 Người Đặt Cùng Lúc
           </button>
           <button class="btn btn-secondary" onclick="resetSlotOnly()">
             🔄 Reset Khung Giờ

@@ -752,15 +752,22 @@ function renderDashboardHtml() {
           </div>
         </div>
 
-        <label class="form-label">Dữ liệu bệnh án giải mã (hoặc Thông báo Từ Chối Bảo Mật)</label>
-        <div class="code-box" id="sec-response-json">// Nhấn nút 'Gửi Request Xem Hồ Sơ' để kiểm chứng...</div>
+        <label class="form-label">Thông tin Hồ sơ Bệnh án (hoặc Kết quả Kiểm tra Bảo mật)</label>
+        <div id="sec-response-json" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; color: #334155; font-size: 14px; line-height: 1.6; min-height: 180px;">
+          <div style="text-align: center; color: #64748b; padding: 48px 16px;">
+            📋 Nhấn nút <b>"Thử Xem Hồ Sơ Bệnh Án"</b> bên trái để kiểm tra phân quyền và xem thông tin bệnh án trực quan.
+          </div>
+        </div>
 
         <div id="sec-presigned-box" style="margin-top: 16px; display: none;">
           <label class="form-label">Tệp Kết Quả Xét Nghiệm PDF (Đường dẫn tạm hết hạn sau 120 giây)</label>
           <div class="alert alert-info" style="margin-bottom: 0;">
             <div>
-              <b>Tải tệp an toàn:</b> Đường dẫn được sinh động kèm chữ ký số HMAC:
-              <br><code id="sec-presigned-url" style="word-break: break-all; font-size: 12px;"></code>
+              <b>Tải tệp an toàn:</b> Đường dẫn được sinh động kèm chữ ký số HMAC (tự hủy sau 120 giây):
+              <div style="margin-top: 8px;">
+                <a id="sec-presigned-link" href="#" target="_blank" class="btn btn-primary" style="display: inline-block; padding: 7px 14px; font-size: 13px; text-decoration: none;">📄 Mở / Tải Kết Quả Xét Nghiệm PDF</a>
+              </div>
+              <div style="margin-top: 6px;"><code id="sec-presigned-url" style="word-break: break-all; font-size: 11px; color: #475569;"></code></div>
             </div>
           </div>
         </div>
@@ -1162,7 +1169,7 @@ function renderDashboardHtml() {
       if (select === 'doc_dn') token = tokens.doctor_danang;
       if (select === 'pat_02') token = tokens.patient_2;
 
-      logs.innerText = 'Đang gửi GET /api/ehr/records/' + recId + '...';
+      logs.innerHTML = '<div style="text-align:center; padding:40px; color:#0284c7;">⏳ Đang xác thực quyền truy cập và kiểm tra mã hóa hồ sơ <b>' + recId + '</b>...</div>';
 
       try {
         const res = await fetch('/api/ehr/records/' + recId, {
@@ -1170,25 +1177,66 @@ function renderDashboardHtml() {
         });
         document.getElementById('sec-http-status').innerText = res.status;
         const body = await res.json();
-        logs.innerText = JSON.stringify(body, null, 2);
+
+        const facilityLabel = (fid) => {
+          if (fid === 'FAC_HUE') return 'Phòng khám Huế (FAC_HUE)';
+          if (fid === 'FAC_DANANG') return 'Phòng khám Đà Nẵng (FAC_DANANG)';
+          if (fid === 'FAC_QUANGNAM') return 'Phòng khám Quảng Nam (FAC_QUANGNAM)';
+          return fid || 'Không xác định';
+        };
 
         if (res.status === 403) {
           document.getElementById('sec-http-status').style.color = 'var(--danger)';
           alertBox.innerHTML = '<div class="alert alert-danger">🚫 <b>BỊ TỪ CHỐI (HTTP 403 FORBIDDEN):</b> Vi phạm phân quyền Contextual ABAC. Người dùng thuộc cơ sở khác cố truy cập trái phép hồ sơ Huế khi chưa có Consent. Rò rỉ thông tin = 0 byte. Đã tự động ghi nhật ký kiểm toán vi phạm an ninh!</div>';
-        } else if (res.status === 200) {
+          logs.innerHTML =
+            '<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:16px;">' +
+              '<div style="font-size:16px; font-weight:700; color:#b91c1c; margin-bottom:10px;">🚫 TRUY CẬP BỊ CHẶN BỞI HỆ THỐNG BẢO MẬT (HTTP 403)</div>' +
+              '<div style="display:grid; grid-template-columns:160px 1fr; gap:8px 12px; font-size:13.5px;">' +
+                '<div style="color:#64748b; font-weight:600;">Mã lỗi bảo mật:</div><div style="color:#991b1b; font-weight:700;">' + (body.error || 'FORBIDDEN') + '</div>' +
+                '<div style="color:#64748b; font-weight:600;">Nguyên nhân:</div><div style="color:#1e293b;">' + (body.message || 'Không đủ thẩm quyền hoặc chưa có sự đồng ý (Consent) chia sẻ bệnh án từ người bệnh.') + '</div>' +
+                '<div style="color:#64748b; font-weight:600;">Dữ liệu nhạy cảm lộ:</div><div style="color:#15803d; font-weight:700;">0 byte (Dữ liệu bệnh án được bảo vệ tuyệt đối)</div>' +
+                '<div style="color:#64748b; font-weight:600;">Sổ nhật ký an ninh:</div><div style="color:#1e293b;">Đã tự động ghi nhận sự cố kèm chữ ký chuỗi băm HMAC-SHA256</div>' +
+              '</div>' +
+            '</div>';
+        } else if (res.status === 200 && body.data) {
+          const d = body.data;
           document.getElementById('sec-http-status').style.color = 'var(--success)';
           alertBox.innerHTML = '<div class="alert alert-success">✅ <b>TRUY CẬP HỢP LỆ (HTTP 200 OK):</b> Quyền truy cập được phê duyệt hợp pháp theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. Bệnh án đã được giải mã AES-256-GCM an toàn trong bộ nhớ!</div>';
+          const isRedacted = d.diagnosis === '[REDACTED]' || d.view_scope === 'ADMIN_SUMMARY_ONLY';
+          logs.innerHTML =
+            '<div style="background:#ffffff; border:1px solid #bbf7d0; border-radius:10px; padding:16px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">' +
+                '<div style="font-size:16px; font-weight:700; color:#0f2942;">📋 HỒ SƠ BỆNH ÁN ĐIỆN TỬ (ĐÃ GIẢI MÃ)</div>' +
+                '<span style="background:#dcfce7; color:#166534; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;">🔐 AES-256-GCM Hợp lệ</span>' +
+              '</div>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; font-size:13.5px; margin-bottom:12px;">' +
+                '<div><span style="color:#64748b;">Họ tên bệnh nhân:</span><br><b style="color:#0f172a; font-size:15px;">' + (d.patient_name || 'Trần Thị Bình') + '</b></div>' +
+                '<div><span style="color:#64748b;">Mã bệnh nhân (MPI) / Mã hồ sơ:</span><br><b style="color:#0369a1;">' + (d.patient_mpi || '-') + ' • ' + (d.id || recId) + '</b></div>' +
+                '<div><span style="color:#64748b;">Cơ sở khám lưu trữ:</span><br><b>' + facilityLabel(d.facility_id) + '</b></div>' +
+                '<div><span style="color:#64748b;">Bác sĩ điều trị / Ngày khám:</span><br><b>' + (d.doctor_id || '-') + ' • ' + (d.created_at ? String(d.created_at).slice(0, 10) : '-') + '</b></div>' +
+              '</div>' +
+              '<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:12px; font-size:13.5px;">' +
+                '<div style="margin-bottom:8px;"><b style="color:#166534;">🩺 Chẩn đoán bệnh:</b> <span style="color:#0f172a; font-weight:600;">' + (isRedacted ? '🔒 Đã ẩn thông tin lâm sàng (Chế độ hành chính)' : (d.diagnosis || 'Không có')) + '</span></div>' +
+                '<div style="margin-bottom:8px;"><b style="color:#166534;">📝 Ghi chú lâm sàng:</b> <span style="color:#334155;">' + (isRedacted ? '🔒 [REDACTED]' : (d.clinical_notes || 'Không có')) + '</span></div>' +
+                '<div><b style="color:#166534;">💊 Đơn thuốc chỉ định:</b> <span style="color:#0f172a; font-weight:600;">' + (isRedacted ? '🔒 [REDACTED]' : (d.prescription || 'Không có')) + '</span></div>' +
+              '</div>' +
+            '</div>';
+
           const presignedUrl = body.data?.lab_report_presigned_url || body.data?.lab_result_url;
           if (presignedUrl) {
+            const fullUrl = window.location.origin + presignedUrl;
             presignedBox.style.display = 'block';
-            document.getElementById('sec-presigned-url').innerText = window.location.origin + presignedUrl;
+            document.getElementById('sec-presigned-url').innerText = fullUrl;
+            const linkEl = document.getElementById('sec-presigned-link');
+            if (linkEl) linkEl.href = fullUrl;
           }
         } else {
           document.getElementById('sec-http-status').style.color = 'var(--danger)';
           alertBox.innerHTML = '<div class="alert alert-danger">⚠️ <b>Mã phản hồi ' + res.status + ':</b> ' + (body.message || body.error) + '</div>';
+          logs.innerHTML = '<div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:16px; color:#9a3412;"><b>⚠️ Thông báo từ hệ thống (' + res.status + '):</b> ' + (body.message || body.error || 'Yêu cầu không hợp lệ') + '</div>';
         }
       } catch (e) {
-        logs.innerText = 'Lỗi: ' + e.message;
+        logs.innerHTML = '<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:16px; color:#b91c1c;">❌ Lỗi kết nối máy chủ: ' + e.message + '</div>';
       }
     }
 

@@ -15,6 +15,52 @@ const config = require('../config');
 const encryptionService = require('../ehr/encryptionService');
 const labStorageService = require('../ehr/labStorageService');
 
+function buildValidPdfBuffer(title, lines) {
+  const pdfEsc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  const ops = [
+    'BT',
+    '/F2 15 Tf',
+    '50 780 Td',
+    `(${pdfEsc(title)}) Tj`,
+    '/F1 10 Tf',
+    '0 -20 Td',
+    '(========================================================================) Tj'
+  ];
+  for (const line of lines) {
+    ops.push('0 -20 Td');
+    ops.push(`(${pdfEsc(line)}) Tj`);
+  }
+  ops.push('0 -24 Td');
+  ops.push('(------------------------------------------------------------------------) Tj');
+  ops.push('0 -18 Td');
+  ops.push('(MediLink EHR Platform | AES-256-GCM Encrypted | HMAC Pre-signed URL 120s) Tj');
+  ops.push('ET');
+  const stream = ops.join('\n');
+
+  const objs = [
+    '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+    '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+    '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+    '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+    '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+    `6 0 obj\n<< /Length ${Buffer.byteLength(stream, 'utf8')} >>\nstream\n${stream}\nendstream\nendobj\n`
+  ];
+
+  let body = '%PDF-1.4\n';
+  const offsets = [0];
+  for (const o of objs) {
+    offsets.push(Buffer.byteLength(body, 'utf8'));
+    body += o;
+  }
+  const xrefPos = Buffer.byteLength(body, 'utf8');
+  body += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i <= objs.length; i++) {
+    body += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  }
+  body += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+  return Buffer.from(body, 'utf8');
+}
+
 class MediLinkDatabase {
   constructor(dbPath = config.DB_PATH) {
     this.dbPath = dbPath;
@@ -24,6 +70,41 @@ class MediLinkDatabase {
     this.sqlite = new DatabaseSync(dbPath);
     this.initSchema();
     this.seedInitialData();
+    this.ensureValidSeedLabPdfs();
+  }
+
+  ensureValidSeedLabPdfs() {
+    labStorageService.putEncryptedObject(
+      'lab-hue-5544.pdf',
+      buildValidPdfBuffer('MEDILINK - PHIEU KET QUA XET NGHIEM (LAB REPORT)', [
+        'Ma ho so (Record ID): REC-HUE-5544',
+        'Co so kham: Phong kham Hue (FAC_HUE)',
+        'Benh nhan: Tran Thi Binh  |  Ma MPI: MPI-2026-0002',
+        'Bac si dieu tri: DOC_202  |  Ngay kham: 2026-11-01',
+        '',
+        'CHAN DOAN: Dai thao duong khong phu thuoc insulin (ICD-10: E11)',
+        'KET QUA XET NGHIEM:',
+        '  - HbA1c: 7.8% (Cao - Muc binh thuong < 6.5%)',
+        '  - Glucose (Duong huyet luc doi): 8.2 mmol/L (Cao)',
+        '',
+        'DON THUOC CHI DINH:',
+        '  - Metformin 500mg x 2 vien/ngay sau an',
+        'GHI CHU: Theo doi duong huyet dinh ky tai co so Hue.'
+      ]),
+      'application/pdf'
+    );
+    labStorageService.putEncryptedObject(
+      'lab-dn-1122.pdf',
+      buildValidPdfBuffer('MEDILINK - PHIEU KET QUA XET NGHIEM (LAB REPORT)', [
+        'Ma ho so (Record ID): REC-DN-1122',
+        'Co so kham: Phong kham Da Nang (FAC_DANANG)',
+        'Benh nhan: Nguyen Van An  |  Ma MPI: MPI-2026-0001',
+        'KET QUA XET NGHIEM:',
+        '  - Dien tim (ECG): Sinus Rhythm Normal',
+        '  - Huyet ap (BP): 145/95 mmHg (Tang huyet ap do 1)'
+      ]),
+      'application/pdf'
+    );
   }
 
   initSchema() {

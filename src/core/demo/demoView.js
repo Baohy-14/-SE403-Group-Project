@@ -1206,7 +1206,7 @@ function renderDashboardHtml() {
           logs.innerHTML =
             '<div style="background:#ffffff; border:1px solid #bbf7d0; border-radius:10px; padding:16px;">' +
               '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">' +
-                '<div style="font-size:16px; font-weight:700; color:#0f2942;">📋 HỒ SƠ BỆNH ÁN ĐIỆN TỬ (ĐÃ GIẢI MÃ)</div>' +
+                '<div style="font-size:16px; font-weight:700; color:#0f2942;">📋 HỒ SƠ BỆNH ÁN ĐIỆN TỬ </div>' +
                 '<span style="background:#dcfce7; color:#166534; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;">🔐 AES-256-GCM Hợp lệ</span>' +
               '</div>' +
               '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; font-size:13.5px; margin-bottom:12px;">' +
